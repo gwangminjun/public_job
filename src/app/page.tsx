@@ -83,6 +83,13 @@ const PROJECTS = [
     href: '/mbti',
     status: 'live' as const,
   },
+  {
+    title: '📝 전공 워크북 문제은행 545제',
+    description: 'JSP·UNIX·컴퓨터구조·시뮬레이션 545문제 · 학습/실전 모드 · 단원·오답·북마크 필터 · 시험 이력 및 백업',
+    tech: ['HTML/JS', 'KaTeX', 'JSP·UNIX·컴구·시뮬레이션'],
+    href: '/workbook-545/index.html',
+    status: 'live' as const,
+  },
 ];
 
 export default function HubPage() {
@@ -120,7 +127,7 @@ export default function HubPage() {
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Projects</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {PROJECTS.map((project) => {
-              // Standalone HTML games need a full document navigation.
+              // Standalone HTML apps need a full document navigation.
               const ProjectLink = project.href.endsWith('.html') ? 'a' : Link;
 
               return (
