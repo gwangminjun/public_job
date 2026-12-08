@@ -11,7 +11,7 @@ export function CheckItem({ children, className }: { children: ReactNode; classN
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="mt-1 size-4 shrink-0 text-violet-600"
+        className="mt-1 size-4 shrink-0 text-violet-600 dark:text-violet-400"
       >
         <path d="M3 8.5l3 3 7-7" />
       </svg>

@@ -34,13 +34,13 @@ export const metadata: Metadata = {
 
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen break-keep bg-white text-slate-900">
+    <div className="min-h-screen break-keep bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <PortfolioNav />
       <PortfolioHero profile={profile} links={links} highlights={highlights} />
       <main>
         <ExperienceSummary strengths={strengths} />
 
-        <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-20 bg-white py-20 lg:py-24">
+        <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-20 bg-white py-20 lg:py-24 dark:bg-slate-950">
           <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
             <SectionHeading
               id="featured-heading"
@@ -53,7 +53,7 @@ export default function PortfolioPage() {
 
         <ProjectArchive groups={archiveGroups} others={otherProjects} />
 
-        <section id="career" aria-labelledby="career-heading" className="scroll-mt-20 bg-white py-20 lg:py-24">
+        <section id="career" aria-labelledby="career-heading" className="scroll-mt-20 bg-white py-20 lg:py-24 dark:bg-slate-950">
           <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
             <SectionHeading
               id="career-heading"

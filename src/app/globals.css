@@ -522,16 +522,23 @@ html:has(.portfolio-theme) body {
   color-scheme: light;
 }
 
+html.dark:has(.portfolio-theme),
+html.dark:has(.portfolio-theme) body {
+  background: #020617;
+  color: #f1f5f9;
+  color-scheme: dark;
+}
+
 html.dark:has(.portfolio-theme) ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0f172a;
 }
 
 html.dark:has(.portfolio-theme) ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #334155;
 }
 
 html.dark:has(.portfolio-theme) ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #475569;
 }
 
 @property --fade-start {
