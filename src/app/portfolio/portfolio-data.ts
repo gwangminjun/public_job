@@ -100,7 +100,7 @@ export const highlights: Highlight[] = [
   { value: '4년+', label: '공공 정보시스템 구축·운영' },
   { value: '22개 시군', label: '광역 CCTV 플랫폼 운영' },
   { value: '10종+', label: 'API·MQTT·DB View 데이터 연계' },
-  { value: '11개 시·군', label: '전라남도 지역 프로젝트 수행' },
+  { value: '11개 시군', label: '전라남도 지역 프로젝트 수행' },
 ];
 
 export const strengths: Strength[] = [
@@ -434,7 +434,7 @@ export const skillGroups: SkillGroup[] = [
     items: ['REST API', 'MQTT', 'Linux', 'Windows Server', 'Tomcat'],
   },
   {
-    label: '영상관제',
+    label: 'VMS · 영상관제',
     items: ['Genetec', 'Milestone', '이노뎁', 'Vurix', '다누시스', 'CCTV 동기화·영상중계'],
   },
   {

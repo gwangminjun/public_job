@@ -509,3 +509,75 @@ body {
     gap: 16px;
   }
 }
+
+/* Portfolio light-theme isolation, Korean font stack & tablist scroll UX */
+.portfolio-theme {
+  font-family: var(--font-geist-sans), var(--font-noto-sans-kr), sans-serif;
+}
+
+html:has(.portfolio-theme),
+html:has(.portfolio-theme) body {
+  background: #ffffff;
+  color: #0f172a;
+  color-scheme: light;
+}
+
+html.dark:has(.portfolio-theme) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+html.dark:has(.portfolio-theme) ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.dark:has(.portfolio-theme) ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.portfolio-tabs-scroll {
+  scrollbar-width: none;
+}
+
+.portfolio-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .portfolio-tabs-scroll {
+    --fade-size: 2rem;
+    scroll-padding-inline: var(--fade-size);
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      portfolio-reveal-fade-start linear both,
+      portfolio-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@keyframes portfolio-reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes portfolio-hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}

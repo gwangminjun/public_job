@@ -15,7 +15,9 @@ export function SectionHeading({ id, title, description, level = 'h2' }: Section
       <Heading
         id={id}
         className={`break-words font-black tracking-tight text-slate-950 ${
-          level === 'h1' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-4xl sm:text-5xl'
+          level === 'h1'
+            ? 'text-balance text-[2rem] leading-[1.2] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]'
+            : 'text-3xl sm:text-4xl lg:text-[2.75rem]'
         }`}
       >
         {title}

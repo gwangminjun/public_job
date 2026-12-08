@@ -6,12 +6,14 @@ type PortfolioFooterProps = {
   blog: string;
 };
 
-const linkClass =
-  'rounded-md font-bold text-violet-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2';
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2';
+
+const secondaryPill = `inline-flex items-center rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition-colors hover:border-violet-600 hover:text-violet-600 motion-reduce:transition-none ${focusRing}`;
 
 export function PortfolioFooter({ email, github, blog }: PortfolioFooterProps) {
   return (
-    <footer id="contact" aria-labelledby="contact-heading" className="scroll-mt-8 bg-white">
+    <footer id="contact" aria-labelledby="contact-heading" className="scroll-mt-20 bg-white">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:px-10">
         <SectionHeading
           id="contact-heading"
@@ -19,19 +21,22 @@ export function PortfolioFooter({ email, github, blog }: PortfolioFooterProps) {
           description="공공 정보시스템, 데이터 연계, GIS 관련 포지션에 대한 연락을 기다립니다."
         />
 
-        <ul className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-8">
+        <ul className="mt-9 flex flex-wrap items-center gap-3">
           <li>
-            <a href={`mailto:${email}`} className={`break-all ${linkClass}`}>
+            <a
+              href={`mailto:${email}`}
+              className={`inline-flex items-center break-all rounded-full bg-violet-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm shadow-violet-600/20 transition-colors hover:bg-violet-700 motion-reduce:transition-none ${focusRing}`}
+            >
               이메일 보내기: {email}
             </a>
           </li>
           <li>
-            <a href={github} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <a href={github} target="_blank" rel="noopener noreferrer" className={secondaryPill}>
               GitHub 프로필 ↗
             </a>
           </li>
           <li>
-            <a href={blog} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <a href={blog} target="_blank" rel="noopener noreferrer" className={secondaryPill}>
               기술 블로그 ↗
             </a>
           </li>

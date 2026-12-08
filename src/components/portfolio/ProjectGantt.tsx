@@ -53,7 +53,7 @@ export function ProjectGantt({ spans, from, until }: ProjectGanttProps) {
             <span key={band.year} className="absolute inset-y-0 bg-slate-100/60" style={place(band.left, band.right)} />
           ),
       )}
-      <span className="absolute inset-y-0 right-0 border-r border-dashed border-violet-400" />
+      <span className="absolute inset-y-0 right-px border-r border-dashed border-violet-400" />
     </>
   );
 
@@ -135,8 +135,9 @@ export function ProjectGantt({ spans, from, until }: ProjectGanttProps) {
                     {ongoing > 0 && `진행 ${ongoing}`}
                   </span>
                   <span aria-hidden="true" className="relative">
+                    {background}
                     <span
-                      className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-slate-300"
+                      className="relative z-10 top-1/2 block h-1 -translate-y-1/2 rounded-full bg-slate-300"
                       style={place(laneStart, laneEnd)}
                     />
                   </span>
@@ -156,7 +157,8 @@ export function ProjectGantt({ spans, from, until }: ProjectGanttProps) {
                           <span className="break-words">{item.label}</span>
                           <span className="text-[11px] font-normal leading-4 text-slate-500 sm:hidden">
                             {active ? '진행 중 · ' : ''}
-                            {months}개월
+                            {months}개월{active ? '+' : ''} · {formatYm(item.ranges[0].start)}~
+                            {item.ranges.at(-1)?.end ? formatYm(item.ranges.at(-1)!.end!) : '현재'}
                           </span>
                         </span>
                         <span className={`${WIDE} ${CELL}`}>
@@ -187,6 +189,7 @@ export function ProjectGantt({ spans, from, until }: ProjectGanttProps) {
                           {item.ranges.map((range) => (
                             <span
                               key={range.start}
+                              title={`${item.label}: ${formatYm(range.start)}~${range.end ? formatYm(range.end) : '현재'}`}
                               className={`absolute top-1/2 h-4 -translate-y-1/2 rounded-full ${
                                 range.end ? 'bg-slate-300' : 'bg-violet-600'
                               }`}

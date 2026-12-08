@@ -5,6 +5,7 @@ import { Credentials } from '@/components/portfolio/Credentials';
 import { ExperienceSummary } from '@/components/portfolio/ExperienceSummary';
 import { PortfolioFooter } from '@/components/portfolio/PortfolioFooter';
 import { PortfolioHero } from '@/components/portfolio/PortfolioHero';
+import { PortfolioNav } from '@/components/portfolio/PortfolioNav';
 import { ProjectArchive } from '@/components/portfolio/ProjectArchive';
 import { ProjectGantt } from '@/components/portfolio/ProjectGantt';
 import { SectionHeading } from '@/components/portfolio/SectionHeading';
@@ -34,15 +35,16 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <div className="min-h-screen break-keep bg-white text-slate-900">
+      <PortfolioNav />
       <PortfolioHero profile={profile} links={links} highlights={highlights} />
       <main>
         <ExperienceSummary strengths={strengths} />
 
-        <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-8 bg-white py-20 lg:py-28">
+        <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-20 bg-white py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
             <SectionHeading
-              id="projects-heading"
-              title="Experience"
+              id="featured-heading"
+              title="Case Studies"
               description="기술 목록보다 어떤 제약을 발견했고 왜 그 해결책을 선택했는지에 집중한 대표 프로젝트입니다."
             />
             <CaseStudyTabs studies={caseStudies} />
@@ -51,14 +53,14 @@ export default function PortfolioPage() {
 
         <ProjectArchive groups={archiveGroups} others={otherProjects} />
 
-        <section id="career" aria-labelledby="career-heading" className="scroll-mt-8 bg-white py-20 lg:py-28">
+        <section id="career" aria-labelledby="career-heading" className="scroll-mt-20 bg-white py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
             <SectionHeading
               id="career-heading"
               title="Career"
               description="개발 업무에서 출발해 데이터 연계, GIS, 현장 구축과 운영 안정화까지 역할을 확장했습니다."
             />
-            <ProjectGantt spans={projectSpans} from="2022-06" until="2026-10" />
+            <ProjectGantt spans={projectSpans} from="2022-06" until="2026-12" />
             <CareerTimeline items={careerTimeline} />
           </div>
         </section>

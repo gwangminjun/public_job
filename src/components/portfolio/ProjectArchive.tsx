@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import type { ArchiveGroup } from '@/app/portfolio/portfolio-data';
 import { CheckItem } from './CheckItem';
 import { SectionHeading } from './SectionHeading';
@@ -7,46 +10,133 @@ type ProjectArchiveProps = {
   others: string[];
 };
 
+const INITIAL_BUILD_COUNT = 6;
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2';
+
 export function ProjectArchive({ groups, others }: ProjectArchiveProps) {
+  const defaultGroup = groups[0]?.label ?? '전체';
+  const [activeFilter, setActiveFilter] = useState<string>(defaultGroup);
+  const [expandedBuild, setExpandedBuild] = useState(false);
+
+  const totalCount = groups.reduce((sum, g) => sum + g.projects.length, 0);
+  const visibleGroups =
+    activeFilter === '전체' ? groups : groups.filter((group) => group.label === activeFilter);
+
   return (
-    <section id="all-projects" aria-labelledby="all-projects-heading" className="scroll-mt-8 bg-slate-50 py-20 lg:py-28">
+    <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 bg-slate-50 py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
         <SectionHeading
-          id="all-projects-heading"
+          id="projects-heading"
           title="Projects"
           description="대표 사례 외에 신규 구축과 운영·유지보수로 참여한 프로젝트입니다."
         />
 
-        {groups.map((group) => (
-          <div key={group.label} className="mt-14">
-            <h3 className="text-lg font-bold text-slate-950">
-              {group.label} <span className="font-medium text-slate-500">· {group.projects.length}건</span>
-            </h3>
-            <ul className="mt-6 grid gap-x-12 gap-y-10 md:grid-cols-2">
-              {group.projects.map((project) => (
-                <li key={project.title} className="min-w-0">
-                  <article>
-                    <h4 className="break-words text-lg font-bold text-slate-950">{project.title}</h4>
-                    <p className="mt-1 text-sm font-medium text-slate-500">{project.period}</p>
-                    <p className="mt-1 break-words text-sm text-slate-500">
-                      <span className="sr-only">사용 기술: </span>
-                      {project.technologies.join(' · ')}
-                    </p>
-                    <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
-                      {project.points.map((point) => (
-                        <CheckItem key={point}>{point}</CheckItem>
-                      ))}
-                    </ul>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div
+          role="group"
+          aria-label="프로젝트 분류 필터"
+          className="mt-8 flex flex-wrap items-center gap-2"
+        >
+          {groups.map((group) => {
+            const active = activeFilter === group.label;
+            return (
+              <button
+                key={group.label}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveFilter(group.label)}
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors motion-reduce:transition-none ${focusRing} ${
+                  active
+                    ? 'bg-violet-600 text-white shadow-2xs'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-slate-900'
+                }`}
+              >
+                {group.label} <span className={active ? 'text-violet-200' : 'text-slate-400'}>({group.projects.length})</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            aria-pressed={activeFilter === '전체'}
+            onClick={() => setActiveFilter('전체')}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors motion-reduce:transition-none ${focusRing} ${
+              activeFilter === '전체'
+                ? 'bg-violet-600 text-white shadow-2xs'
+                : 'border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-slate-900'
+            }`}
+          >
+            전체 <span className={activeFilter === '전체' ? 'text-violet-200' : 'text-slate-400'}>({totalCount})</span>
+          </button>
+        </div>
 
-        <div className="mt-14">
-          <h3 className="text-lg font-bold text-slate-950">기타</h3>
-          <ul className="mt-4 space-y-2 text-slate-600">
+        {visibleGroups.map((group) => {
+          const isBuildGroup = group.label === groups[0]?.label;
+          const canCollapse = isBuildGroup && activeFilter !== '전체' && group.projects.length > INITIAL_BUILD_COUNT;
+          const projects =
+            canCollapse && !expandedBuild ? group.projects.slice(0, INITIAL_BUILD_COUNT) : group.projects;
+          const hiddenCount = group.projects.length - INITIAL_BUILD_COUNT;
+
+          return (
+            <div key={group.label} className="mt-10">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-lg font-bold text-slate-950">
+                  {group.label}{' '}
+                  <span className="text-sm font-medium text-slate-500">· {group.projects.length}건</span>
+                </h3>
+              </div>
+
+              <ul className="mt-5 grid gap-5 md:grid-cols-2">
+                {projects.map((project) => (
+                  <li key={project.title} className="min-w-0">
+                    <article className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <h4 className="break-words text-base font-bold text-slate-950 sm:text-lg">
+                          {project.title}
+                        </h4>
+                        <p className="shrink-0 text-xs font-medium text-slate-500">{project.period}</p>
+                      </div>
+
+                      <ul aria-label="사용 기술" className="mt-3 flex flex-wrap gap-1.5">
+                        {project.technologies.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+                        {project.points.map((point) => (
+                          <CheckItem key={point}>{point}</CheckItem>
+                        ))}
+                      </ul>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+
+              {canCollapse && (
+                <div className="mt-6 flex justify-center">
+                  <button
+                    type="button"
+                    aria-expanded={expandedBuild}
+                    onClick={() => setExpandedBuild((prev) => !prev)}
+                    className={`rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-violet-600 hover:text-violet-600 motion-reduce:transition-none ${focusRing}`}
+                  >
+                    {expandedBuild ? '접기' : `${group.label} ${hiddenCount}건 더 보기`}
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        <div className="mt-10 rounded-2xl border border-slate-200/70 bg-white/70 p-5">
+          <h3 className="text-sm font-bold text-slate-950">기타 참여</h3>
+          <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
             {others.map((item) => (
               <CheckItem key={item}>{item}</CheckItem>
             ))}

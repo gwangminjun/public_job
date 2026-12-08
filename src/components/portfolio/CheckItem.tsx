@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-export function CheckItem({ children }: { children: ReactNode }) {
+export function CheckItem({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <li className="flex gap-3">
+    <li className={`flex gap-3${className ? ` ${className}` : ''}`}>
       <svg
         aria-hidden="true"
         viewBox="0 0 16 16"
