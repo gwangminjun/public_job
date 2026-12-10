@@ -84,9 +84,9 @@ const PROJECTS = [
     status: 'live' as const,
   },
   {
-    title: '📝 전공 워크북 문제은행 450제',
-    description: 'JSP·UNIX·컴퓨터구조·시뮬레이션·머신러닝 450문제 · 학습/실전 모드 · 단원·오답·북마크 필터 · 시험 이력 및 백업',
-    tech: ['HTML/JS', 'KaTeX', 'JSP·UNIX·컴구·시뮬레이션·머신러닝'],
+    title: '📝 전공 워크북 문제은행 607제',
+    description: 'JSP·UNIX·컴퓨터구조·시뮬레이션·머신러닝·생활법률 607문제 · 학습/실전 모드 · 단원·오답·북마크 필터 · 시험 이력 및 백업',
+    tech: ['HTML/JS', 'KaTeX', 'JSP·UNIX·컴구·시뮬·ML·생활법률'],
     href: '/workbook-545/index.html',
     status: 'live' as const,
   },
