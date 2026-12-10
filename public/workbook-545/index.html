@@ -40,6 +40,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;padding:0;curs
 .btn.primary{background:var(--acc);color:#fff}
 .btn.primary:hover{opacity:.92}
 .btn.danger{color:var(--err);background:var(--err-bg)}
+.btn.warn{color:var(--warn);background:var(--warn-bg)}
 .btn:disabled{opacity:.4;cursor:default}
 
 /* Subject Tabs */
@@ -93,6 +94,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;padding:0;curs
 .qhead-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .qno{font-size:14px;font-weight:800;color:var(--c,var(--acc))}
 .qtag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--pill);color:var(--body)}
+.qtag.retry{color:var(--warn);background:var(--warn-bg);font-weight:700}
 .bm-btn{font-size:13px;padding:4px 10px;border-radius:7px;background:var(--pill);color:var(--mut);font-weight:600}
 .bm-btn[aria-pressed=true]{color:var(--warn);background:var(--warn-bg)}
 .sum-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:4px 10px;border-radius:7px;background:var(--acc-bg);color:var(--acc);font-weight:700;border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);transition:background .15s,opacity .15s}
@@ -145,6 +147,7 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
 .num-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:340px;overflow-y:auto;padding-right:4px}
 .nbtn{height:32px;border-radius:7px;font-size:12.5px;font-weight:700;background:var(--pill);color:var(--mut);border:1.5px solid transparent;position:relative}
 .nbtn:hover{color:var(--fg);border-color:var(--line)}
+.nbtn.retry{border-color:color-mix(in srgb,var(--err) 45%,transparent);color:var(--err)}
 .nbtn.cur{border-color:var(--acc);color:var(--fg)}
 .nbtn.ans{background:var(--acc-bg);color:var(--acc)}
 .nbtn.ok{background:var(--ok-bg);color:var(--ok)}
@@ -158,6 +161,8 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
 /* Exam Summary Banner */
 .exam-banner{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .exam-score{font-size:20px;font-weight:800}
+.wrong-banner{background:var(--card);border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--body)}
+.wrong-banner strong{color:var(--warn)}
 
 /* Modal & Toast */
 .modal-back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
@@ -296,6 +301,7 @@ dialog.sdlg::backdrop{background:rgba(0,0,0,.74);backdrop-filter:blur(3px);overf
     </div>
 
     <div id="exam-banner" class="exam-banner" hidden></div>
+    <div id="wrong-banner" class="wrong-banner" hidden></div>
 
     <div class="grid" id="quiz-grid">
       <div id="q-container"></div>
@@ -311,6 +317,7 @@ dialog.sdlg::backdrop{background:rgba(0,0,0,.74);backdrop-filter:blur(3px);overf
           <span><i style="background:var(--err)"></i>오답</span>
           <span><i style="background:var(--acc)"></i>선택됨</span>
           <span><i style="background:var(--warn)"></i>북마크</span>
+          <span><i style="background:transparent;border:1.5px solid var(--err)"></i>재풀이</span>
         </div>
         <div class="side-actions">
           <button type="button" class="btn primary" id="btn-grade" hidden>채점하기</button>
@@ -319,6 +326,7 @@ dialog.sdlg::backdrop{background:rgba(0,0,0,.74);backdrop-filter:blur(3px);overf
           <button type="button" class="btn" id="btn-save-hist">현재 결과 이력에 저장</button>
           <button type="button" class="btn" id="btn-export-txt">결과 리포트 저장 (.txt)</button>
           <button type="button" class="btn" id="btn-shuffle">문항 순서 섞기</button>
+          <button type="button" class="btn warn" id="btn-reset-wrong">오답 초기화 (다시 풀기)</button>
           <button type="button" class="btn danger" id="btn-reset-sub">이 과목 기록 초기화</button>
           <button type="button" class="btn danger" id="btn-reset-bm">이 과목 북마크 초기화</button>
         </div>
@@ -397,6 +405,7 @@ const state = {
   ans: {},
   graded: {},
   bm: {},
+  wrongRetry: {},
   history: [],
   sumSplit: false,
   sumDim: null
@@ -427,6 +436,7 @@ try {
           if (saved.bm) delete saved.bm.sim;
           if (saved.graded) delete saved.graded.sim;
           if (saved.order) delete saved.order.sim;
+          if (saved.wrongRetry) delete saved.wrongRetry.sim;
           if (saved.cur) saved.cur.sim = 0;
         }
         migrated = true;
@@ -438,6 +448,7 @@ try {
     if (saved.ans) state.ans = saved.ans;
     if (saved.graded) state.graded = saved.graded;
     if (saved.bm) state.bm = saved.bm;
+    if (saved.wrongRetry && typeof saved.wrongRetry === 'object') state.wrongRetry = saved.wrongRetry;
     if (saved.cur) Object.assign(state.cur, saved.cur);
     if (saved.order && typeof saved.order === 'object') {
       for (const s of SUBJECTS) {
@@ -460,6 +471,7 @@ function save() {
       ans: state.ans,
       graded: state.graded,
       bm: state.bm,
+      wrongRetry: state.wrongRetry,
       cur: state.cur,
       order: state.order,
       history: state.history,
@@ -831,6 +843,7 @@ function renderDash() {
       ans: state.ans,
       graded: state.graded,
       bm: state.bm,
+      wrongRetry: state.wrongRetry,
       cur: state.cur,
       order: state.order,
       history: state.history
@@ -854,6 +867,60 @@ function renderDash() {
   }
 }
 
+function getWrongBuckets(sub, onlyCurrentUnit = false) {
+  const qs = BANK[sub];
+  const answeredWrong = [];
+  const retryPending = [];
+  for (let orig = 0; orig < qs.length; orig++) {
+    if (onlyCurrentUnit && state.unit !== 'all' && qs[orig][0] !== state.unit) continue;
+    const a = getAns(sub, orig);
+    if (a !== undefined && a !== qs[orig][3]) answeredWrong.push(orig);
+    else if (a === undefined && !!state.wrongRetry[sub]?.[orig]) retryPending.push(orig);
+  }
+  return { answeredWrong, retryPending };
+}
+
+function resetWrongAnswers(sub, onlyCurrentUnit = false) {
+  const { answeredWrong, retryPending } = getWrongBuckets(sub, onlyCurrentUnit);
+  if (answeredWrong.length === 0) {
+    if (retryPending.length > 0) {
+      state.filter = 'wrong';
+      state.pinnedPos = null;
+      render();
+      showToast(`이미 오답 ${retryPending.length}문항이 초기화되어 있습니다. 오답 필터에서 바로 풀어보세요!`);
+    } else {
+      showToast('초기화할 오답 문항이 없습니다.');
+    }
+    return;
+  }
+  const subName = SUBJECTS.find(s => s.id === sub).name;
+  const scopeLabel = (onlyCurrentUnit && state.unit !== 'all')
+    ? `${subName} · ${state.unit}`
+    : `${subName} 전체`;
+  openModal(
+    '오답 초기화 (다시 풀기)',
+    `${scopeLabel}의 오답 ${answeredWrong.length}문항 답안만 초기화할까요? 맞힌 문제와 북마크는 그대로 유지되며, 오답 필터에서 바로 다시 풀 수 있습니다.`,
+    () => {
+      if (!state.wrongRetry[sub]) state.wrongRetry[sub] = {};
+      for (const orig of answeredWrong) {
+        state.wrongRetry[sub][orig] = true;
+        if (state.ans[sub]) delete state.ans[sub][orig];
+      }
+      if (state.mode === 'exam') state.graded[sub] = false;
+      state.filter = 'wrong';
+      state.pinnedPos = null;
+      if (!onlyCurrentUnit && state.unit !== 'all' && getFilteredPositions(sub).length === 0) {
+        state.unit = 'all';
+      }
+      const nextList = getFilteredPositions(sub);
+      if (nextList.length > 0) state.cur[sub] = nextList[0];
+      save();
+      render();
+      showToast(`오답 ${answeredWrong.length}문항을 초기화했습니다. 오답 필터에서 다시 풀어보세요!`);
+    }
+  );
+}
+
 function getFilteredPositions(sub) {
   const ord = getOrder(sub);
   const qs = BANK[sub];
@@ -864,8 +931,9 @@ function getFilteredPositions(sub) {
     if (state.unit !== 'all' && q[0] !== state.unit) continue;
     const a = getAns(sub, orig);
     const isBm = !!state.bm[sub]?.[orig];
+    const isWrongRetry = !!state.wrongRetry[sub]?.[orig];
     if (state.filter === 'todo' && a !== undefined) continue;
-    if (state.filter === 'wrong' && (a === undefined || a === q[3])) continue;
+    if (state.filter === 'wrong' && !isWrongRetry && (a === undefined || a === q[3])) continue;
     if (state.filter === 'bm' && !isBm) continue;
     res.push(pos);
   }
@@ -894,6 +962,30 @@ function renderQuiz() {
   renderUnitSelect(sub);
   for (const b of $$('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === state.mode);
   for (const b of $$('[data-filter]')) b.setAttribute('aria-pressed', b.dataset.filter === state.filter);
+  const wrongScope = getWrongBuckets(sub, true);
+  const wrongScopeTotal = wrongScope.answeredWrong.length + wrongScope.retryPending.length;
+  const wrongFilterBtn = $('[data-filter="wrong"]');
+  if (wrongFilterBtn) wrongFilterBtn.textContent = wrongScopeTotal > 0 ? `오답 (${wrongScopeTotal})` : '오답';
+
+  const wrongBanner = $('#wrong-banner');
+  if (wrongBanner) {
+    if (state.filter === 'wrong' && wrongScopeTotal > 0) {
+      wrongBanner.hidden = false;
+      if (wrongScope.answeredWrong.length > 0) {
+        const retryNote = wrongScope.retryPending.length ? ` (재풀이 대기 ${wrongScope.retryPending.length}문항)` : '';
+        const btnTxt = `${state.unit !== 'all' ? '이 단원 오답 초기화' : '오답 초기화하고 다시 풀기'} (${wrongScope.answeredWrong.length})`;
+        wrongBanner.innerHTML = `
+          <div><strong>오답 ${wrongScope.answeredWrong.length}문항</strong>에 이전 답안이 체크되어 있습니다.${retryNote} 답안을 초기화하면 미풀이 상태로 다시 풀 수 있습니다.</div>
+          <button type="button" class="btn warn" id="btn-banner-reset-wrong">${btnTxt}</button>
+        `;
+        $('#btn-banner-reset-wrong').onclick = () => resetWrongAnswers(sub, state.unit !== 'all');
+      } else {
+        wrongBanner.innerHTML = `<div><strong>오답 재풀이 진행 중</strong> · 남은 미풀이 ${wrongScope.retryPending.length}문항 (맞히면 오답 목록에서 자동 제외됩니다)</div>`;
+      }
+    } else {
+      wrongBanner.hidden = true;
+    }
+  }
 
   const banner = $('#exam-banner');
   const gradeBtn = $('#btn-grade');
@@ -955,6 +1047,7 @@ function renderQuiz() {
     const orig = ord[pos];
     const q = qs[orig];
     const userAns = getAns(sub, orig);
+    const isRetryQ = !!state.wrongRetry[sub]?.[orig];
     const revealed = isRevealed(sub, orig);
     const isBm = !!state.bm[sub]?.[orig];
     const fIdx = displayList.indexOf(pos);
@@ -1027,6 +1120,7 @@ function renderQuiz() {
             <span class="badge">${subInfo.name}</span>
             <span class="qno">문제 ${pos + 1} / ${qs.length}</span>
             <span class="qtag">${escHtml(q[0])}</span>
+            ${isRetryQ ? '<span class="qtag retry">오답 재풀이</span>' : ''}
           </div>
           <div class="qhead-r">
             ${sumBtnHtml}
@@ -1050,6 +1144,7 @@ function renderQuiz() {
         const idx = Number(ob.dataset.opt);
         if (!state.ans[sub]) state.ans[sub] = {};
         state.ans[sub][orig] = idx;
+        if (state.wrongRetry[sub]?.[orig]) delete state.wrongRetry[sub][orig];
         state.pinnedPos = pos;
         save();
         render();
@@ -1103,6 +1198,21 @@ function renderQuiz() {
   }
   renderSplitPanel(sub, activeOrig, activeRevealed, sumLocked);
 
+  const subWrong = getWrongBuckets(sub, false);
+  const resetWrongBtn = $('#btn-reset-wrong');
+  if (resetWrongBtn) {
+    if (subWrong.answeredWrong.length > 0) {
+      resetWrongBtn.textContent = `오답 초기화 (${subWrong.answeredWrong.length}문항)`;
+      resetWrongBtn.disabled = false;
+    } else if (subWrong.retryPending.length > 0) {
+      resetWrongBtn.textContent = `오답 재풀이 중 (${subWrong.retryPending.length}문항)`;
+      resetWrongBtn.disabled = false;
+    } else {
+      resetWrongBtn.textContent = '오답 초기화 (다시 풀기)';
+      resetWrongBtn.disabled = true;
+    }
+  }
+
   const isFiltered = state.unit !== 'all' || state.filter !== 'all';
   $('#side-sub-name').textContent = `${subInfo.name} 문항 이동`;
   $('#side-stat').textContent = isFiltered ? `${displayList.length}문항 · ${st.solved}/${st.total}` : `${st.solved}/${st.total}`;
@@ -1115,9 +1225,10 @@ function renderQuiz() {
     const a = getAns(sub, orig);
     const rev = isRevealed(sub, orig);
     let cls = 'nbtn';
-    if (p === pos) cls += ' cur';
     if (rev && a !== undefined) cls += (a === qs[orig][3] ? ' ok' : ' err');
     else if (a !== undefined) cls += ' ans';
+    else if (state.wrongRetry[sub]?.[orig]) cls += ' retry';
+    if (p === pos) cls += ' cur';
     if (state.bm[sub]?.[orig]) cls += ' bm';
 
     const nb = document.createElement('button');
@@ -1220,10 +1331,12 @@ $('#import-file').onchange = e => {
       state.ans = data.ans || {};
       state.graded = data.graded || {};
       state.bm = data.bm || {};
+      state.wrongRetry = (data.wrongRetry && typeof data.wrongRetry === 'object') ? data.wrongRetry : {};
       if (isLegacySim) {
         delete state.ans.sim;
         delete state.bm.sim;
         delete state.graded.sim;
+        delete state.wrongRetry.sim;
       }
       if (data.cur) {
         Object.assign(state.cur, data.cur);
@@ -1265,12 +1378,15 @@ $('#btn-shuffle').onclick = () => {
   showToast('문항 순서를 무작위로 섞었습니다.');
 };
 
+$('#btn-reset-wrong').onclick = () => resetWrongAnswers(state.sub, false);
+
 $('#btn-reset-sub').onclick = () => {
   const sub = state.sub;
   const name = SUBJECTS.find(s => s.id === sub).name;
   openModal('과목 기록 초기화', `${name} 과목의 모든 풀이 기록을 초기화할까요? (북마크는 유지됩니다.)`, () => {
     delete state.ans[sub];
     delete state.graded[sub];
+    delete state.wrongRetry[sub];
     state.cur[sub] = 0;
     state.pinnedPos = null;
     state.order[sub] = BANK[sub].map((_, i) => i);
