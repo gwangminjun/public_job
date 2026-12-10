@@ -90,10 +90,15 @@ button,select{font:inherit;color:inherit;background:none;border:0;padding:0;curs
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .qhead-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qhead-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .qno{font-size:14px;font-weight:800;color:var(--c,var(--acc))}
 .qtag{font-size:12px;padding:2px 8px;border-radius:6px;background:var(--pill);color:var(--body)}
 .bm-btn{font-size:13px;padding:4px 10px;border-radius:7px;background:var(--pill);color:var(--mut);font-weight:600}
 .bm-btn[aria-pressed=true]{color:var(--warn);background:var(--warn-bg)}
+.sum-btn{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:4px 10px;border-radius:7px;background:var(--acc-bg);color:var(--acc);font-weight:700;border:1px solid color-mix(in srgb,var(--acc) 32%,transparent);transition:background .15s,opacity .15s}
+.sum-btn:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 24%,transparent)}
+.sum-btn:disabled{opacity:.48;cursor:not-allowed;background:var(--pill);color:var(--mut);border-color:transparent}
+.sum-btn .scnt{font-size:11.5px;opacity:.85;font-weight:600}
 
 .qtext{font-size:16.5px;font-weight:600;line-height:1.65;margin:0 0 18px;color:var(--fg)}
 .qtext p{margin:0 0 10px}
@@ -162,6 +167,85 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
 .modal-btns{display:flex;justify-content:flex-end;gap:8px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13.5px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 
+/* Summary Cards, Split View & Modal Viewer */
+.sub-card-acts{display:flex;gap:8px}
+.sub-card-acts .btn.primary{flex:1}
+.exp-sum{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.exp-sum-info{font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exp-sum-info strong{color:var(--fg)}
+.exp-sum-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn.sm{height:29px;padding:0 10px;font-size:12.5px;border-radius:7px}
+.btn.acc-soft{background:var(--acc-bg);color:var(--acc)}
+.btn.acc-soft:hover{background:color-mix(in srgb,var(--acc) 24%,transparent)}
+.btn.trap-soft{background:rgba(251,146,60,.15);color:#fb923c}
+[data-theme=light] .btn.trap-soft{color:#c2410c;background:rgba(234,88,12,.11)}
+
+.split-panel{display:none}
+.desktop-only{display:none}
+@media(min-width:1180px){
+  .desktop-only{display:inline-flex}
+  .wrap.is-split{max-width:1480px}
+  .grid.is-split{grid-template-columns:minmax(430px,1fr) minmax(440px,540px) 224px;gap:14px}
+  .grid.is-split .num-grid{grid-template-columns:repeat(4,1fr)}
+  .grid.is-split .split-panel:not([hidden]){display:flex;flex-direction:column;position:sticky;top:72px;max-height:calc(100vh - 92px);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+}
+.split-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--surface);flex-shrink:0}
+.split-hd-t{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px;min-width:0}
+.split-hd-acts{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.split-body{overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.split-lock{text-align:center;padding:34px 16px;color:var(--mut);font-size:13.5px;line-height:1.6}
+
+.scard-sec-ttl{font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 0}
+.scard-sec-ttl.trap{color:#fb923c}
+[data-theme=light] .scard-sec-ttl.trap{color:#c2410c}
+.scard-reason{font-size:12.5px;color:var(--body);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.scard-reason strong{color:var(--acc)}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.scard.is-trap{border-color:rgba(251,146,60,.48)}
+.scard-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.scard-hd-l{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;flex:1}
+.scard-hd > .btn{margin-left:auto;flex-shrink:0}
+.scard-hd strong{color:var(--fg);font-size:12.5px}
+.spill{font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--pill);color:var(--body)}
+.spill.trap{background:rgba(251,146,60,.18);color:#fb923c}
+[data-theme=light] .spill.trap{background:rgba(234,88,12,.12);color:#c2410c}
+.scard-crop{position:relative;width:100%;overflow:hidden;border-radius:8px;background:#e5e7eb;border:1px solid rgba(0,0,0,.08);cursor:zoom-in}
+.scard-crop.loading::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.0) 0%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.0) 100%);animation:shimmer 1.2s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.scard-crop img{position:absolute;left:0;top:0;height:auto;max-width:none;display:block;pointer-events:none;user-select:none}
+.scard-err{padding:24px 12px;text-align:center;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.trap-notice{background:rgba(251,146,60,.08);border:1px dashed rgba(251,146,60,.4);border-radius:9px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--body)}
+
+body.sum-dim .scard-crop img,body.sum-dim .sheet-stage img{filter:brightness(.89) contrast(1.03)}
+
+/* Native Dialog Summary Viewer */
+dialog.sdlg{padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg);width:min(96vw,1160px);height:min(92vh,920px);max-width:none;max-height:none;margin:auto;overflow:hidden;box-shadow:0 20px 56px rgba(0,0,0,.55)}
+dialog.sdlg[open]{display:flex;flex-direction:column}
+dialog.sdlg:modal{overscroll-behavior:contain}
+dialog.sdlg::backdrop{background:rgba(0,0,0,.74);backdrop-filter:blur(3px);overflow:hidden;overscroll-behavior:contain}
+.sdlg-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap;flex-shrink:0}
+.sdlg-hd-l{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.sdlg-hd h1{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.sdlg-sub{font-size:12.5px;color:var(--mut)}
+.sdlg-hd-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sdlg-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 15px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap;flex-shrink:0}
+.sdlg-bar-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.sdlg-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.sh-pill{height:28px;padding:0 10px;border-radius:7px;background:var(--pill);color:var(--mut);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;border:1.5px solid transparent}
+.sh-pill:hover{color:var(--fg)}
+.sh-pill[aria-pressed=true]{background:var(--acc-bg);color:var(--fg);border-color:var(--acc)}
+.sh-pill .mdot{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.zoom-lbl{font-size:12px;font-weight:700;color:var(--mut);min-width:42px;text-align:center}
+.sdlg-body{flex:1;overflow:auto;padding:16px;background:var(--bg);overscroll-behavior:contain;position:relative}
+.sdlg-body.can-pan{cursor:grab}
+.sdlg-body.is-panning{cursor:grabbing;user-select:none}
+.sdlg-cards-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:12px;transform-origin:top left}
+.sheet-stage{position:relative;width:100%;max-width:1040px;margin:0 auto}
+.sheet-stage img{width:100%;height:auto;display:block;border-radius:10px;background:#f3f4f6;border:1px solid var(--line);user-select:none;-webkit-user-drag:none}
+.sheet-hl{position:absolute;border:4px solid #7c78ff;border-radius:9px;box-shadow:0 0 0 4px rgba(124,120,255,.28);pointer-events:none}
+.sheet-hl.is-trap{border-color:#f97316;box-shadow:0 0 0 4px rgba(249,115,22,.28)}
+.sheet-hl.is-focus{border-color:#ef4444;box-shadow:0 0 0 5px rgba(239,68,68,.3)}
+
 @media(max-width:840px){
   .grid{grid-template-columns:1fr}
   .side{position:static}
@@ -171,6 +255,9 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
   .num-grid{grid-template-columns:repeat(5,1fr)}
   .qcard{padding:16px}
   .qtext{font-size:15.5px}
+  dialog.sdlg{width:100vw;height:100dvh;border-radius:0;border:0}
+  .sdlg-hd,.sdlg-bar{padding:9px 11px}
+  .sdlg-body{padding:10px}
 }
 </style>
 </head>
@@ -189,7 +276,7 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
   <div class="subnav-in" id="subtabs"></div>
 </nav>
 
-<main class="wrap">
+<main class="wrap" id="main-wrap">
   <section id="view-dash"></section>
   <section id="view-quiz" hidden>
     <div class="toolbar">
@@ -210,8 +297,9 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
 
     <div id="exam-banner" class="exam-banner" hidden></div>
 
-    <div class="grid">
+    <div class="grid" id="quiz-grid">
       <div id="q-container"></div>
+      <aside class="split-panel" id="split-panel" hidden aria-label="문항별 핵심정리 패널"></aside>
       <aside class="side">
         <div class="side-title">
           <span id="side-sub-name">문항 이동</span>
@@ -226,6 +314,8 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
         </div>
         <div class="side-actions">
           <button type="button" class="btn primary" id="btn-grade" hidden>채점하기</button>
+          <button type="button" class="btn acc-soft" id="btn-open-sub-sum">이 과목 핵심정리 보기</button>
+          <button type="button" class="btn desktop-only" id="btn-toggle-split">핵심정리 나란히 보기</button>
           <button type="button" class="btn" id="btn-save-hist">현재 결과 이력에 저장</button>
           <button type="button" class="btn" id="btn-export-txt">결과 리포트 저장 (.txt)</button>
           <button type="button" class="btn" id="btn-shuffle">문항 순서 섞기</button>
@@ -236,6 +326,37 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
     </div>
   </section>
 </main>
+
+<dialog id="summary-dlg" class="sdlg" closedby="any" aria-labelledby="sdlg-title">
+  <div class="sdlg-hd">
+    <div class="sdlg-hd-l">
+      <h1 id="sdlg-title">핵심정리</h1>
+      <span class="sdlg-sub" id="sdlg-sub"></span>
+    </div>
+    <div class="sdlg-hd-r">
+      <div class="seg" role="group" aria-label="핵심정리 보기 전환" id="sdlg-tabs">
+        <button type="button" data-stab="cards" aria-pressed="true">관련 카드만</button>
+        <button type="button" data-stab="sheet" aria-pressed="false">전체 시트</button>
+        <button type="button" data-stab="pairs" aria-pressed="false">헷갈리는 짝</button>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn" id="sdlg-close" autofocus>닫기</button>
+      </form>
+    </div>
+  </div>
+  <div class="sdlg-bar">
+    <div class="sdlg-bar-l" id="sdlg-bar-l"></div>
+    <div class="sdlg-tools">
+      <button type="button" class="btn sm" id="sdlg-zoom-out" title="축소 (-)">−</button>
+      <span class="zoom-lbl" id="sdlg-zoom-lbl">폭 맞춤</span>
+      <button type="button" class="btn sm" id="sdlg-zoom-in" title="확대 (+)">+</button>
+      <button type="button" class="btn sm" id="sdlg-zoom-fit" title="폭 맞춤 (0)">맞춤</button>
+      <button type="button" class="btn sm" id="sdlg-dim" aria-pressed="false" title="흰 배경 눈부심 완화">눈부심 완화</button>
+      <button type="button" class="btn sm acc-soft desktop-only" id="sdlg-pin-split" title="문제 옆에 핵심정리 고정">옆에 고정</button>
+    </div>
+  </div>
+  <div class="sdlg-body" id="sdlg-body"></div>
+</dialog>
 
 <div id="modal-back" class="modal-back" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-ttl">
@@ -250,6 +371,7 @@ div.math-fallback{display:block;padding:8px 12px;margin:8px 0;overflow-x:auto}
 <input type="file" id="import-file" accept=".json" hidden>
 <div id="toast" class="toast" hidden></div>
 
+<script src="./summaries/summary-data.js?v=1"></script>
 <script>
 const SUBJECTS = [
   { id:'jsp', name:'JSP프로그래밍', cls:'s-jsp', desc:'워크북 연습문제 109제 · HTTP·서블릿·내장객체·쿠키/세션·자바빈·JDBC·DAO/DTO·EL/JSTL' },
@@ -275,7 +397,9 @@ const state = {
   ans: {},
   graded: {},
   bm: {},
-  history: []
+  history: [],
+  sumSplit: false,
+  sumDim: null
 };
 
 function isValidOrder(sub, arr) {
@@ -321,6 +445,8 @@ try {
       }
     }
     if (Array.isArray(saved.history)) state.history = saved.history;
+    if (typeof saved.sumSplit === 'boolean') state.sumSplit = saved.sumSplit;
+    if (typeof saved.sumDim === 'boolean') state.sumDim = saved.sumDim;
     if (saved.theme === 'light' || saved.theme === 'dark') {
       document.documentElement.dataset.theme = saved.theme;
     }
@@ -337,6 +463,8 @@ function save() {
       cur: state.cur,
       order: state.order,
       history: state.history,
+      sumSplit: state.sumSplit,
+      sumDim: state.sumDim,
       theme: document.documentElement.dataset.theme
     }));
   } catch {}
@@ -621,6 +749,8 @@ function renderDash() {
     const st = subStats(s.id);
     const pct = Math.round((st.solved / st.total) * 100);
     const sAcc = st.solved ? Math.round((st.correct / st.solved) * 100) : 0;
+    const subSum = getSubSummary(s.id);
+    const shCnt = subSum ? subSum.sheets.length : 0;
     html += `
       <div class="sub-card ${s.cls}">
         <div class="sub-card-head">
@@ -633,7 +763,10 @@ function renderDash() {
           <span>풀이 ${st.solved}/${st.total}</span>
           <span>정답 ${st.correct} (${sAcc}%)</span>
         </div>
-        <button type="button" class="btn primary" data-go-sub="${s.id}">문제 풀기</button>
+        <div class="sub-card-acts">
+          <button type="button" class="btn primary" data-go-sub="${s.id}">문제 풀기</button>
+          ${shCnt ? `<button type="button" class="btn acc-soft" data-dash-sum="${s.id}">핵심정리 (${shCnt}장)</button>` : ''}
+        </div>
       </div>
     `;
   }
@@ -676,6 +809,9 @@ function renderDash() {
   $('#view-dash').innerHTML = html;
   for (const b of $$('[data-go-sub]', $('#view-dash'))) {
     b.onclick = () => { state.sub = b.dataset.goSub; state.unit = 'all'; state.pinnedPos = null; render(); };
+  }
+  for (const b of $$('[data-dash-sum]', $('#view-dash'))) {
+    b.onclick = () => { openSummaryModal({ sub: b.dataset.dashSum, origIdx: null, tab: 'sheet', sheetNum: 1 }); };
   }
   for (const b of $$('[data-hist-go]', $('#view-dash'))) {
     b.onclick = () => { state.sub = b.dataset.histGo; state.unit = 'all'; state.pinnedPos = null; render(); };
@@ -804,6 +940,9 @@ function renderQuiz() {
   }
 
   const container = $('#q-container');
+  const sumLocked = isSummaryLocked(sub);
+  let activeOrig = null;
+  let activeRevealed = false;
   if (displayList.length === 0) {
     container.innerHTML = `
       <div class="qcard" style="text-align:center;padding:48px 20px">
@@ -819,6 +958,10 @@ function renderQuiz() {
     const revealed = isRevealed(sub, orig);
     const isBm = !!state.bm[sub]?.[orig];
     const fIdx = displayList.indexOf(pos);
+    activeOrig = orig;
+    activeRevealed = revealed;
+    const qSum = getQuestionSummary(sub, orig);
+    const pairsSheet = getPairsSheet(sub);
 
     let optsHtml = '';
     for (let i = 0; i < q[2].length; i++) {
@@ -841,12 +984,40 @@ function renderQuiz() {
     if (revealed) {
       const isOk = userAns === q[3];
       const statusTxt = userAns === undefined ? '미풀이 (정답 공개)' : (isOk ? '정답입니다!' : `오답입니다 (정답: ${q[3] + 1}번)`);
+      let expSumHtml = '';
+      if (qSum) {
+        const cTxt = `개념 ${qSum.cards.length}장` + (qSum.traps.length ? ` · 함정 ${qSum.traps.length}장` : '');
+        expSumHtml = `
+          <div class="exp-sum">
+            <div class="exp-sum-info">
+              <strong>핵심정리</strong>
+              <span>${escHtml(qSum.reason)}</span>
+              <span class="spill">${cTxt}</span>
+            </div>
+            <div class="exp-sum-acts">
+              <button type="button" class="btn sm acc-soft" id="btn-exp-sum">관련 카드 보기</button>
+              ${pairsSheet ? `<button type="button" class="btn sm" id="btn-exp-pairs">헷갈리는 짝</button>` : ''}
+              <button type="button" class="btn sm desktop-only" id="btn-exp-split">${state.sumSplit ? '패널 닫기' : '옆에 고정'}</button>
+            </div>
+          </div>
+        `;
+      }
       expHtml = `
         <div class="exp ${isOk ? 'is-ok' : 'is-err'}">
           <div class="exp-title">${statusTxt}</div>
           ${q[4] ? `<div>${renderMd(q[4])}</div>` : ''}
+          ${expSumHtml}
         </div>
       `;
+    }
+
+    let sumBtnHtml = '';
+    if (qSum) {
+      const cardHint = qSum.cards.length + (revealed && qSum.traps.length ? `+${qSum.traps.length}` : '');
+      const sumTip = sumLocked
+        ? '실전 모드에서는 채점 후 핵심정리를 열람할 수 있습니다'
+        : `핵심정리 보기 (단축키 S) · ${qSum.reason}`;
+      sumBtnHtml = `<button type="button" class="sum-btn" id="btn-q-sum" ${sumLocked ? 'disabled' : ''} title="${escHtml(sumTip)}">${sumLocked ? '🔒 핵심정리 (채점 후)' : `핵심정리 <span class="scnt">${cardHint}</span>`}</button>`;
     }
 
     container.innerHTML = `
@@ -857,7 +1028,10 @@ function renderQuiz() {
             <span class="qno">문제 ${pos + 1} / ${qs.length}</span>
             <span class="qtag">${escHtml(q[0])}</span>
           </div>
-          <button type="button" class="bm-btn" id="btn-bm" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button>
+          <div class="qhead-r">
+            ${sumBtnHtml}
+            <button type="button" class="bm-btn" id="btn-bm" aria-pressed="${isBm}">${isBm ? '★ 북마크됨' : '☆ 북마크'}</button>
+          </div>
         </div>
         <div class="qtext">${renderMd(q[1])}</div>
         <div class="opts">${optsHtml}</div>
@@ -881,6 +1055,22 @@ function renderQuiz() {
         render();
       };
     }
+    const qSumBtn = $('#btn-q-sum');
+    if (qSumBtn) {
+      qSumBtn.onclick = () => openSummaryModal({ sub, origIdx: orig, tab: 'cards' });
+    }
+    const expSumBtn = $('#btn-exp-sum');
+    if (expSumBtn) {
+      expSumBtn.onclick = () => openSummaryModal({ sub, origIdx: orig, tab: 'cards' });
+    }
+    const expPairsBtn = $('#btn-exp-pairs');
+    if (expPairsBtn) {
+      expPairsBtn.onclick = () => openSummaryModal({ sub, origIdx: orig, tab: 'pairs' });
+    }
+    const expSplitBtn = $('#btn-exp-split');
+    if (expSplitBtn) {
+      expSplitBtn.onclick = () => toggleSplitView();
+    }
     $('#btn-bm').onclick = () => {
       if (!state.bm[sub]) state.bm[sub] = {};
       state.bm[sub][orig] = !state.bm[sub][orig];
@@ -895,6 +1085,23 @@ function renderQuiz() {
       if (fIdx < displayList.length - 1) { state.pinnedPos = null; state.cur[sub] = displayList[fIdx + 1]; save(); render(); }
     };
   }
+
+  const subSum = getSubSummary(sub);
+  const sideSumBtn = $('#btn-open-sub-sum');
+  if (sideSumBtn) {
+    sideSumBtn.hidden = !subSum;
+    sideSumBtn.disabled = sumLocked;
+    sideSumBtn.textContent = sumLocked
+      ? '🔒 핵심정리 (채점 후 열람)'
+      : `이 과목 핵심정리 전체 (${subSum ? subSum.sheets.length : 0}장)`;
+  }
+  const splitToggleBtn = $('#btn-toggle-split');
+  if (splitToggleBtn) {
+    splitToggleBtn.hidden = !subSum;
+    splitToggleBtn.textContent = state.sumSplit ? '핵심정리 패널 닫기' : '핵심정리 나란히 보기';
+    splitToggleBtn.classList.toggle('acc-soft', state.sumSplit);
+  }
+  renderSplitPanel(sub, activeOrig, activeRevealed, sumLocked);
 
   const isFiltered = state.unit !== 'all' || state.filter !== 'all';
   $('#side-sub-name').textContent = `${subInfo.name} 문항 이동`;
@@ -928,19 +1135,26 @@ function renderQuiz() {
 }
 
 function render() {
+  applySumDim();
   renderTabs();
   const isDash = state.sub === 'dash';
   $('#view-dash').hidden = !isDash;
   $('#view-quiz').hidden = isDash;
   $('#btn-dash').classList.toggle('primary', isDash);
-  if (isDash) renderDash();
-  else renderQuiz();
+  if (isDash) {
+    $('#main-wrap').classList.remove('is-split');
+    $('#quiz-grid').classList.remove('is-split');
+    renderDash();
+  } else {
+    renderQuiz();
+  }
 }
 
 $('#btn-dash').onclick = () => { state.sub = 'dash'; state.pinnedPos = null; render(); };
 $('#btn-theme').onclick = () => {
   const r = document.documentElement;
   r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+  applySumDim();
   save();
 };
 
@@ -1078,7 +1292,548 @@ $('#btn-reset-bm').onclick = () => {
   });
 };
 
+/* ===== Summary Card Viewer & Split Panel ===== */
+const ZOOM_STEPS = [100, 125, 150, 175, 200, 250];
+const summaryUi = {
+  sub: null,
+  origIdx: null,
+  tab: 'cards',
+  sheetNum: 1,
+  focusCardId: null,
+  zoom: 100,
+  peekTrapKey: null,
+  retryTs: 0
+};
+
+function getSubSummary(sub) {
+  return window.SUMMARY_DATA?.subjects?.[sub] || null;
+}
+
+function getPairsSheet(sub) {
+  const sd = getSubSummary(sub);
+  return sd ? sd.sheets.find(s => s.p === 1) || null : null;
+}
+
+function isSummaryLocked(sub) {
+  return state.mode === 'exam' && !state.graded[sub];
+}
+
+function summaryImgUrl(file) {
+  const ver = window.SUMMARY_DATA?.ver || 1;
+  return `./summaries/${file}?v=${ver}` + (summaryUi.retryTs ? `&r=${summaryUi.retryTs}` : '');
+}
+
+function getQuestionSummary(sub, origIdx) {
+  const sd = getSubSummary(sub);
+  if (!sd || origIdx === null || origIdx === undefined) return null;
+  const entry = sd.map[origIdx];
+  if (!entry) return null;
+  const [cardIds, trapIds, reason] = entry;
+  const cards = cardIds.map(id => sd.cards[id] ? { id, ...sd.cards[id] } : null).filter(Boolean);
+  const traps = trapIds.map(id => sd.cards[id] ? { id, ...sd.cards[id] } : null).filter(Boolean);
+  if (!cards.length && !traps.length) return null;
+  return { cards, traps, reason: reason || '', subData: sd };
+}
+
+function isDimEnabled() {
+  if (typeof state.sumDim === 'boolean') return state.sumDim;
+  return document.documentElement.dataset.theme === 'dark';
+}
+
+function applySumDim() {
+  const on = isDimEnabled();
+  document.body.classList.toggle('sum-dim', on);
+  const b = $('#sdlg-dim');
+  if (b) {
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('acc-soft', on);
+  }
+}
+
+function toggleSplitView(force) {
+  const next = typeof force === 'boolean' ? force : !state.sumSplit;
+  state.sumSplit = next;
+  save();
+  render();
+}
+
+function buildCardCropHtml(c, isTrap, ctxSub) {
+  const wPct = ((c.sw / c.w) * 100).toFixed(4);
+  const txPct = ((-c.x / c.sw) * 100).toFixed(4);
+  const tyPct = ((-c.y / c.sh) * 100).toFixed(4);
+  const src = summaryImgUrl(c.f);
+  return `
+    <div class="scard ${isTrap ? 'is-trap' : ''}">
+      <div class="scard-hd">
+        <div class="scard-hd-l">
+          <span class="spill ${isTrap ? 'trap' : ''}">${escHtml(c.b)}</span>
+          <strong>${escHtml(c.t)}</strong>
+          <span>${c.n}쪽</span>
+        </div>
+        <button type="button" class="btn sm" data-jump-sheet="${c.n}" data-jump-card="${c.id}" data-jump-sub="${ctxSub}">원본 시트</button>
+      </div>
+      <div class="scard-crop loading" style="aspect-ratio:${c.w}/${c.h}" data-jump-sheet="${c.n}" data-jump-card="${c.id}" data-jump-sub="${ctxSub}" title="클릭하면 원본 시트에서 해당 위치를 표시합니다">
+        <img src="${src}" data-file="${escHtml(c.f)}" alt="${escHtml(c.t)}" style="width:${wPct}%;transform:translate(${txPct}%,${tyPct}%)">
+      </div>
+    </div>
+  `;
+}
+
+function wireCropImages(root, onJump) {
+  for (const img of $$('.scard-crop img', root)) {
+    const box = img.parentElement;
+    const clearLoad = () => box.classList.remove('loading');
+    if (img.complete && img.naturalWidth > 0) clearLoad();
+    else img.addEventListener('load', clearLoad, { once: true });
+    img.addEventListener('error', () => {
+      clearLoad();
+      box.style.aspectRatio = 'auto';
+      box.style.cursor = 'default';
+      box.innerHTML = `<div class="scard-err"><span>이미지를 불러오지 못했습니다.</span><button type="button" class="btn sm" data-retry-file="${escHtml(img.dataset.file || '')}">다시 시도</button></div>`;
+      const rb = $('[data-retry-file]', box);
+      if (rb) {
+        rb.onclick = e => {
+          e.stopPropagation();
+          summaryUi.retryTs = Date.now();
+          if (root.id === 'sdlg-body') renderSummaryModalBody();
+          else render();
+        };
+      }
+    }, { once: true });
+  }
+  for (const el of $$('[data-jump-sheet]', root)) {
+    el.onclick = e => {
+      if (e.target.closest('[data-retry-file]')) return;
+      onJump(el.dataset.jumpSub, Number(el.dataset.jumpSheet), el.dataset.jumpCard);
+    };
+  }
+}
+
+function buildQuestionCardsMarkup(sub, origIdx, revealed, includePeekBtn) {
+  const qSum = getQuestionSummary(sub, origIdx);
+  if (!qSum) return `<div class="split-lock">이 문항에 연결된 핵심정리 카드가 없습니다.</div>`;
+  const peekKey = `${sub}:${origIdx}`;
+  const showTraps = revealed || summaryUi.peekTrapKey === peekKey;
+  let html = '';
+  if (qSum.reason) {
+    html += `<div class="scard-reason"><strong>핵심 포인트</strong> · ${escHtml(qSum.reason)}</div>`;
+  }
+  html += `<div class="scard-sec-ttl"><span>핵심 개념 카드 (${qSum.cards.length})</span></div>`;
+  html += qSum.cards.map(c => buildCardCropHtml(c, false, sub)).join('');
+  if (qSum.traps.length) {
+    if (showTraps) {
+      html += `<div class="scard-sec-ttl trap"><span>함정 · 오답 주의 (${qSum.traps.length})</span></div>`;
+      html += qSum.traps.map(c => buildCardCropHtml(c, true, sub)).join('');
+    } else {
+      html += `
+        <div class="trap-notice">
+          <span>관련 함정 카드 ${qSum.traps.length}장 — 정답 확인 후 자동 표시</span>
+          ${includePeekBtn ? `<button type="button" class="btn sm trap-soft" data-peek-trap="${peekKey}">미리 보기</button>` : ''}
+        </div>
+      `;
+    }
+  }
+  return html;
+}
+
+function renderSplitPanel(sub, origIdx, revealed, sumLocked) {
+  const panel = $('#split-panel');
+  const wrap = $('#main-wrap');
+  const grid = $('#quiz-grid');
+  const subSum = getSubSummary(sub);
+  const active = Boolean(state.sumSplit && subSum);
+  wrap.classList.toggle('is-split', active);
+  grid.classList.toggle('is-split', active);
+  panel.hidden = !active;
+  if (!active) return;
+
+  const pairsSheet = getPairsSheet(sub);
+  let bodyHtml = '';
+  if (origIdx === null) {
+    bodyHtml = `<div class="split-lock">표시할 문항이 없습니다.</div>`;
+  } else if (sumLocked) {
+    bodyHtml = `<div class="split-lock"><strong>실전 모드 진행 중</strong><br>채점을 완료하면 현재 문항의 핵심정리 카드와 함정 카드가 자동으로 표시됩니다.</div>`;
+  } else {
+    bodyHtml = buildQuestionCardsMarkup(sub, origIdx, revealed, true);
+  }
+
+  panel.innerHTML = `
+    <div class="split-hd">
+      <div class="split-hd-t">핵심정리 ${origIdx !== null ? `<span class="spill">#${origIdx + 1}</span>` : ''}</div>
+      <div class="split-hd-acts">
+        ${(!sumLocked && pairsSheet) ? `<button type="button" class="btn sm" id="sp-pairs">헷갈리는 짝</button>` : ''}
+        ${(!sumLocked && origIdx !== null) ? `<button type="button" class="btn sm acc-soft" id="sp-expand">크게 보기</button>` : ''}
+        <button type="button" class="btn sm" id="sp-close" title="패널 닫기">✕</button>
+      </div>
+    </div>
+    <div class="split-body" id="split-body">${bodyHtml}</div>
+  `;
+
+  $('#sp-close').onclick = () => toggleSplitView(false);
+  const spExp = $('#sp-expand');
+  if (spExp) spExp.onclick = () => openSummaryModal({ sub, origIdx, tab: 'cards' });
+  const spPairs = $('#sp-pairs');
+  if (spPairs) spPairs.onclick = () => openSummaryModal({ sub, origIdx, tab: 'pairs' });
+
+  const sbody = $('#split-body');
+  const peekBtn = $('[data-peek-trap]', sbody);
+  if (peekBtn) {
+    peekBtn.onclick = () => {
+      summaryUi.peekTrapKey = peekBtn.dataset.peekTrap;
+      renderSplitPanel(sub, origIdx, revealed, sumLocked);
+    };
+  }
+  wireCropImages(sbody, (jSub, jSheet, jCard) => {
+    openSummaryModal({ sub: jSub, origIdx, tab: 'sheet', sheetNum: jSheet, focusCardId: jCard });
+  });
+}
+
+function setSummaryZoom(nextZoom, anchorEvent) {
+  const clamped = Math.max(100, Math.min(250, nextZoom));
+  const body = $('#sdlg-body');
+  const prevZoom = summaryUi.zoom;
+  if (clamped === prevZoom) return;
+  const rx = anchorEvent
+    ? (body.scrollLeft + anchorEvent.clientX - body.getBoundingClientRect().left) / Math.max(1, body.scrollWidth)
+    : (body.scrollLeft + body.clientWidth / 2) / Math.max(1, body.scrollWidth);
+  const ry = anchorEvent
+    ? (body.scrollTop + anchorEvent.clientY - body.getBoundingClientRect().top) / Math.max(1, body.scrollHeight)
+    : (body.scrollTop + body.clientHeight / 2) / Math.max(1, body.scrollHeight);
+
+  summaryUi.zoom = clamped;
+  applySummaryZoomDom();
+  requestAnimationFrame(() => {
+    if (clamped === 100) {
+      body.scrollLeft = 0;
+    } else {
+      body.scrollLeft = Math.max(0, rx * body.scrollWidth - body.clientWidth / 2);
+      body.scrollTop = Math.max(0, ry * body.scrollHeight - body.clientHeight / 2);
+    }
+  });
+}
+
+function applySummaryZoomDom() {
+  const z = summaryUi.zoom;
+  $('#sdlg-zoom-lbl').textContent = z === 100 ? '폭 맞춤' : `${z}%`;
+  $('#sdlg-zoom-out').disabled = z <= 100;
+  $('#sdlg-zoom-in').disabled = z >= 250;
+  const body = $('#sdlg-body');
+  body.classList.toggle('can-pan', z > 100);
+  const cardsWrap = $('.sdlg-cards-wrap', body);
+  if (cardsWrap) {
+    if (z === 100) {
+      cardsWrap.style.width = '';
+      cardsWrap.style.maxWidth = '860px';
+      cardsWrap.style.margin = '0 auto';
+    } else {
+      cardsWrap.style.maxWidth = 'none';
+      cardsWrap.style.width = `${z}%`;
+      cardsWrap.style.margin = '0';
+    }
+  }
+  const stage = $('.sheet-stage', body);
+  if (stage) {
+    if (z === 100) {
+      stage.style.width = '100%';
+      stage.style.maxWidth = '1040px';
+      stage.style.margin = '0 auto';
+    } else {
+      stage.style.maxWidth = 'none';
+      stage.style.width = `${z}%`;
+      stage.style.margin = '0';
+    }
+  }
+}
+
+function openSummaryModal({ sub, origIdx = null, tab = 'cards', sheetNum = null, focusCardId = null }) {
+  const sd = getSubSummary(sub);
+  if (!sd) { showToast('핵심정리 데이터를 찾을 수 없습니다.'); return; }
+  if (origIdx !== null && isSummaryLocked(sub)) {
+    showToast('실전 모드에서는 채점 후 핵심정리를 열람할 수 있습니다.');
+    return;
+  }
+  summaryUi.sub = sub;
+  summaryUi.origIdx = origIdx;
+  const hasPairs = Boolean(getPairsSheet(sub));
+  if (tab === 'cards' && origIdx === null) tab = 'sheet';
+  if (tab === 'pairs' && !hasPairs) tab = 'sheet';
+  summaryUi.tab = tab;
+  summaryUi.focusCardId = focusCardId;
+  summaryUi.zoom = 100;
+
+  if (sheetNum) {
+    summaryUi.sheetNum = sheetNum;
+  } else if (origIdx !== null) {
+    const qSum = getQuestionSummary(sub, origIdx);
+    summaryUi.sheetNum = qSum?.cards?.[0]?.n || 1;
+  } else {
+    summaryUi.sheetNum = 1;
+  }
+
+  renderSummaryModalBody();
+  const dlg = $('#summary-dlg');
+  if (!dlg.open) dlg.showModal();
+}
+
+function renderSummaryModalBody() {
+  const sub = summaryUi.sub;
+  const origIdx = summaryUi.origIdx;
+  const sd = getSubSummary(sub);
+  if (!sd) return;
+  const subInfo = SUBJECTS.find(s => s.id === sub) || { name: sub };
+  const qSum = origIdx !== null ? getQuestionSummary(sub, origIdx) : null;
+  const pairsSheet = getPairsSheet(sub);
+  const revealed = origIdx !== null ? isRevealed(sub, origIdx) : true;
+  const peekKey = origIdx !== null ? `${sub}:${origIdx}` : null;
+  const showTraps = revealed || (peekKey && summaryUi.peekTrapKey === peekKey);
+
+  $('#sdlg-title').textContent = `${subInfo.name} 핵심정리`;
+  $('#sdlg-sub').textContent = origIdx !== null ? `원본 #${origIdx + 1} · ${BANK[sub][origIdx][0]}` : `전체 ${sd.sheets.length}장`;
+
+  const tabCards = $('[data-stab="cards"]', $('#sdlg-tabs'));
+  const tabSheet = $('[data-stab="sheet"]', $('#sdlg-tabs'));
+  const tabPairs = $('[data-stab="pairs"]', $('#sdlg-tabs'));
+  tabCards.hidden = origIdx === null;
+  tabPairs.hidden = !pairsSheet;
+  tabCards.setAttribute('aria-pressed', String(summaryUi.tab === 'cards'));
+  tabSheet.setAttribute('aria-pressed', String(summaryUi.tab === 'sheet'));
+  tabPairs.setAttribute('aria-pressed', String(summaryUi.tab === 'pairs'));
+
+  const pinBtn = $('#sdlg-pin-split');
+  pinBtn.hidden = origIdx === null || state.sub === 'dash';
+  pinBtn.textContent = state.sumSplit ? '패널 고정 해제' : '옆에 고정';
+
+  const barL = $('#sdlg-bar-l');
+  const body = $('#sdlg-body');
+  body.scrollTop = 0;
+  body.scrollLeft = 0;
+
+  if (summaryUi.tab === 'cards' && origIdx !== null) {
+    barL.innerHTML = `<span style="font-size:12.5px;color:var(--mut)">해당 문항에 직접 관련된 개념 카드만 표시합니다. (카드 클릭 시 원본 시트 이동)</span>`;
+    body.innerHTML = `<div class="sdlg-cards-wrap">${buildQuestionCardsMarkup(sub, origIdx, revealed, true)}</div>`;
+    const peekBtn = $('[data-peek-trap]', body);
+    if (peekBtn) {
+      peekBtn.onclick = () => {
+        summaryUi.peekTrapKey = peekBtn.dataset.peekTrap;
+        renderSummaryModalBody();
+      };
+    }
+    wireCropImages(body, (jSub, jSheet, jCard) => {
+      summaryUi.tab = 'sheet';
+      summaryUi.sheetNum = jSheet;
+      summaryUi.focusCardId = jCard;
+      summaryUi.zoom = 100;
+      renderSummaryModalBody();
+    });
+  } else {
+    const activeSheet = summaryUi.tab === 'pairs' && pairsSheet
+      ? pairsSheet
+      : (sd.sheets.find(s => s.n === summaryUi.sheetNum) || sd.sheets[0]);
+    summaryUi.sheetNum = activeSheet.n;
+
+    if (summaryUi.tab === 'pairs') {
+      barL.innerHTML = `<span style="font-size:13px;font-weight:700">${escHtml(activeSheet.t)} (${activeSheet.n}/${sd.sheets.length}쪽)</span>`;
+    } else {
+      const matchedSheets = new Set();
+      if (qSum) {
+        qSum.cards.forEach(c => matchedSheets.add(c.n));
+        if (showTraps) qSum.traps.forEach(c => matchedSheets.add(c.n));
+      }
+      const shIdx = sd.sheets.findIndex(s => s.n === activeSheet.n);
+      barL.innerHTML = `
+        <button type="button" class="btn sm" id="sh-prev" ${shIdx <= 0 ? 'disabled' : ''}>←</button>
+        ${sd.sheets.map(s => `
+          <button type="button" class="sh-pill" data-pick-sh="${s.n}" aria-pressed="${s.n === activeSheet.n}" title="${escHtml(s.t)}">
+            ${matchedSheets.has(s.n) ? '<span class="mdot"></span>' : ''}${s.p ? '짝' : `${s.n}쪽`}
+          </button>
+        `).join('')}
+        <button type="button" class="btn sm" id="sh-next" ${shIdx >= sd.sheets.length - 1 ? 'disabled' : ''}>→</button>
+        <span style="font-size:12px;color:var(--mut);margin-left:4px">${escHtml(activeSheet.t)}</span>
+      `;
+      const sp = $('#sh-prev', barL);
+      const sn = $('#sh-next', barL);
+      if (sp) sp.onclick = () => { if (shIdx > 0) { summaryUi.sheetNum = sd.sheets[shIdx - 1].n; summaryUi.focusCardId = null; summaryUi.zoom = 100; renderSummaryModalBody(); } };
+      if (sn) sn.onclick = () => { if (shIdx < sd.sheets.length - 1) { summaryUi.sheetNum = sd.sheets[shIdx + 1].n; summaryUi.focusCardId = null; summaryUi.zoom = 100; renderSummaryModalBody(); } };
+      for (const pb of $$('[data-pick-sh]', barL)) {
+        pb.onclick = () => { summaryUi.sheetNum = Number(pb.dataset.pickSh); summaryUi.focusCardId = null; summaryUi.zoom = 100; renderSummaryModalBody(); };
+      }
+    }
+
+    const hlCards = [];
+    if (qSum && summaryUi.tab === 'sheet') {
+      for (const c of qSum.cards) if (c.n === activeSheet.n) hlCards.push({ ...c, _trap: false });
+      if (showTraps) {
+        for (const c of qSum.traps) if (c.n === activeSheet.n) hlCards.push({ ...c, _trap: true });
+      }
+    }
+    const hlHtml = hlCards.map(c => {
+      const l = ((c.x / c.sw) * 100).toFixed(3);
+      const t = ((c.y / c.sh) * 100).toFixed(3);
+      const w = ((c.w / c.sw) * 100).toFixed(3);
+      const h = ((c.h / c.sh) * 100).toFixed(3);
+      const cls = 'sheet-hl' + (c._trap ? ' is-trap' : '') + (c.id === summaryUi.focusCardId ? ' is-focus' : '');
+      return `<div class="${cls}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></div>`;
+    }).join('');
+
+    body.innerHTML = `
+      <div class="sheet-stage">
+        <img id="sdlg-sheet-img" src="${summaryImgUrl(activeSheet.f)}" alt="${escHtml(activeSheet.t)}">
+        ${hlHtml}
+      </div>
+    `;
+
+    const img = $('#sdlg-sheet-img', body);
+    const focusTarget = hlCards.find(c => c.id === summaryUi.focusCardId) || hlCards[0] || null;
+    const scrollToTarget = () => {
+      if (!focusTarget || !img.clientHeight) return;
+      const topPx = (focusTarget.y / activeSheet.h) * img.clientHeight;
+      body.scrollTop = Math.max(0, topPx - Math.round(body.clientHeight * 0.14));
+    };
+    if (img.complete && img.naturalWidth > 0) {
+      requestAnimationFrame(scrollToTarget);
+    } else {
+      img.addEventListener('load', () => {
+        if (typeof img.decode === 'function') img.decode().catch(() => {}).finally(scrollToTarget);
+        else scrollToTarget();
+      }, { once: true });
+    }
+    img.addEventListener('error', () => {
+      body.innerHTML = `<div class="scard-err"><span>시트 이미지를 불러오지 못했습니다.</span><button type="button" class="btn" id="sdlg-retry">다시 시도</button></div>`;
+      const rb = $('#sdlg-retry', body);
+      if (rb) rb.onclick = () => { summaryUi.retryTs = Date.now(); renderSummaryModalBody(); };
+    }, { once: true });
+  }
+
+  applySumDim();
+  applySummaryZoomDom();
+}
+
+for (const tb of $$('[data-stab]', $('#sdlg-tabs'))) {
+  tb.onclick = () => {
+    summaryUi.tab = tb.dataset.stab;
+    summaryUi.focusCardId = null;
+    summaryUi.zoom = 100;
+    renderSummaryModalBody();
+  };
+}
+$('#sdlg-zoom-in').onclick = () => {
+  const next = ZOOM_STEPS.find(z => z > summaryUi.zoom) || 250;
+  setSummaryZoom(next);
+};
+$('#sdlg-zoom-out').onclick = () => {
+  const next = [...ZOOM_STEPS].reverse().find(z => z < summaryUi.zoom) || 100;
+  setSummaryZoom(next);
+};
+$('#sdlg-zoom-fit').onclick = () => setSummaryZoom(100);
+$('#sdlg-dim').onclick = () => {
+  state.sumDim = !isDimEnabled();
+  applySumDim();
+  save();
+};
+$('#sdlg-pin-split').onclick = () => {
+  const dlg = $('#summary-dlg');
+  if (dlg.open) dlg.close();
+  toggleSplitView();
+};
+$('#btn-open-sub-sum').onclick = () => {
+  const sub = state.sub;
+  if (sub === 'dash') return;
+  if (isSummaryLocked(sub)) {
+    showToast('실전 모드에서는 채점 후 핵심정리를 열람할 수 있습니다.');
+    return;
+  }
+  const ord = getOrder(sub);
+  const pos = state.cur[sub] || 0;
+  const orig = ord[pos];
+  openSummaryModal({ sub, origIdx: orig, tab: 'sheet' });
+};
+$('#btn-toggle-split').onclick = () => toggleSplitView();
+
+/* Modal drag-to-pan, Ctrl+wheel zoom, double-click zoom, and Safari closedby fallback */
+(() => {
+  const dlg = $('#summary-dlg');
+  const body = $('#sdlg-body');
+  let panning = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+
+  body.addEventListener('pointerdown', e => {
+    if (summaryUi.zoom <= 100 || e.button !== 0 || e.target.closest('button,a')) return;
+    panning = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    startSL = body.scrollLeft;
+    startST = body.scrollTop;
+    body.classList.add('is-panning');
+    body.setPointerCapture?.(e.pointerId);
+  });
+  body.addEventListener('pointermove', e => {
+    if (!panning) return;
+    body.scrollLeft = startSL - (e.clientX - startX);
+    body.scrollTop = startST - (e.clientY - startY);
+  });
+  const endPan = () => {
+    if (!panning) return;
+    panning = false;
+    body.classList.remove('is-panning');
+  };
+  body.addEventListener('pointerup', endPan);
+  body.addEventListener('pointercancel', endPan);
+
+  body.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    const dir = e.deltaY < 0 ? 1 : -1;
+    const next = dir > 0
+      ? (ZOOM_STEPS.find(z => z > summaryUi.zoom) || 250)
+      : ([...ZOOM_STEPS].reverse().find(z => z < summaryUi.zoom) || 100);
+    setSummaryZoom(next, e);
+  }, { passive: false });
+
+  body.addEventListener('dblclick', e => {
+    if (e.target.closest('button')) return;
+    setSummaryZoom(summaryUi.zoom === 100 ? 150 : 100, e);
+  });
+
+  dlg.addEventListener('close', () => {
+    dlg.returnValue = '';
+    summaryUi.zoom = 100;
+  });
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    let pressedOut = false;
+    const isOut = e => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    dlg.addEventListener('pointerdown', e => { pressedOut = isOut(e); });
+    dlg.addEventListener('pointerup', e => { if (pressedOut && isOut(e)) dlg.close(); });
+  }
+})();
+
 document.addEventListener('keydown', e => {
+  const sdlg = $('#summary-dlg');
+  if (sdlg && sdlg.open) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      sdlg.close();
+    } else if (e.key === 'ArrowLeft' && summaryUi.tab === 'sheet') {
+      const p = $('#sh-prev');
+      if (p && !p.disabled) { e.preventDefault(); p.click(); }
+    } else if (e.key === 'ArrowRight' && summaryUi.tab === 'sheet') {
+      const n = $('#sh-next');
+      if (n && !n.disabled) { e.preventDefault(); n.click(); }
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      $('#sdlg-zoom-in').click();
+    } else if (e.key === '-') {
+      e.preventDefault();
+      $('#sdlg-zoom-out').click();
+    } else if (e.key === '0') {
+      e.preventDefault();
+      $('#sdlg-zoom-fit').click();
+    }
+    return;
+  }
   if (state.sub === 'dash' || !$('#modal-back').hidden) return;
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
@@ -1091,6 +1846,13 @@ document.addEventListener('keydown', e => {
   } else if (e.key === 'ArrowRight') {
     const n = $('#btn-next');
     if (n && !n.disabled) n.click();
+  } else if (e.key === 's' || e.key === 'S') {
+    const btn = $('#btn-q-sum');
+    if (btn) {
+      e.preventDefault();
+      if (btn.disabled) showToast('실전 모드에서는 채점 후 핵심정리를 열람할 수 있습니다.');
+      else btn.click();
+    }
   }
 });
 
