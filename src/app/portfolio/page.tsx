@@ -26,11 +26,22 @@ import {
   strengths,
 } from './portfolio-data';
 
+const title = '양민준 | 백엔드·스마트시티/GIS 개발자';
+const description =
+  'Java/Spring 기반 공공 정보시스템과 GIS·데이터 연계 경험을 소개하는 양민준의 개발자 포트폴리오입니다.';
+
 export const metadata: Metadata = {
-  title: '양민준 | 백엔드·스마트시티/GIS 개발자',
-  description:
-    'Java/Spring 기반 공공 정보시스템과 GIS·데이터 연계 경험을 소개하는 양민준의 개발자 포트폴리오입니다.',
+  title,
+  description,
+  openGraph: { title, description, type: 'website' },
 };
+
+/** Regenerate daily so the chart's "now" line follows the calendar without a deploy. */
+export const revalidate = 86400;
+
+/** Current month in Korea as `YYYY-MM`; the `sv-SE` locale formats dates in ISO order. */
+const currentMonth = () =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit' }).format(new Date());
 
 export default function PortfolioPage() {
   return (
@@ -60,7 +71,7 @@ export default function PortfolioPage() {
               title="Career"
               description="개발 업무에서 출발해 데이터 연계, GIS, 현장 구축과 운영 안정화까지 역할을 확장했습니다."
             />
-            <ProjectGantt spans={projectSpans} from="2022-06" until="2026-12" />
+            <ProjectGantt spans={projectSpans} from="2022-06" until={currentMonth()} />
             <CareerTimeline items={careerTimeline} />
           </div>
         </section>

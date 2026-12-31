@@ -15,14 +15,13 @@ const INITIAL_BUILD_COUNT = 6;
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-violet-400 dark:focus-visible:ring-offset-slate-900';
 
+/** Filtered-out and collapsed projects stay in the HTML, hidden by CSS, so crawlers and print include them. */
 export function ProjectArchive({ groups, others }: ProjectArchiveProps) {
   const defaultGroup = groups[0]?.label ?? '전체';
   const [activeFilter, setActiveFilter] = useState<string>(defaultGroup);
   const [expandedBuild, setExpandedBuild] = useState(false);
 
   const totalCount = groups.reduce((sum, g) => sum + g.projects.length, 0);
-  const visibleGroups =
-    activeFilter === '전체' ? groups : groups.filter((group) => group.label === activeFilter);
 
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 bg-slate-50 py-20 lg:py-24 dark:bg-slate-900">
@@ -53,7 +52,7 @@ export function ProjectArchive({ groups, others }: ProjectArchiveProps) {
                 }`}
               >
                 {group.label}{' '}
-                <span className={active ? 'text-violet-200' : 'text-slate-400 dark:text-slate-500'}>
+                <span className={active ? 'text-violet-100' : 'text-slate-500 dark:text-slate-400'}>
                   ({group.projects.length})
                 </span>
               </button>
@@ -70,21 +69,21 @@ export function ProjectArchive({ groups, others }: ProjectArchiveProps) {
             }`}
           >
             전체{' '}
-            <span className={activeFilter === '전체' ? 'text-violet-200' : 'text-slate-400 dark:text-slate-500'}>
+            <span className={activeFilter === '전체' ? 'text-violet-100' : 'text-slate-500 dark:text-slate-400'}>
               ({totalCount})
             </span>
           </button>
         </div>
 
-        {visibleGroups.map((group) => {
+        {groups.map((group) => {
+          const visible = activeFilter === '전체' || activeFilter === group.label;
           const isBuildGroup = group.label === groups[0]?.label;
           const canCollapse = isBuildGroup && activeFilter !== '전체' && group.projects.length > INITIAL_BUILD_COUNT;
-          const projects =
-            canCollapse && !expandedBuild ? group.projects.slice(0, INITIAL_BUILD_COUNT) : group.projects;
+          const collapsed = canCollapse && !expandedBuild;
           const hiddenCount = group.projects.length - INITIAL_BUILD_COUNT;
 
           return (
-            <div key={group.label} className="mt-10">
+            <div key={group.label} className={`mt-10${visible ? '' : ' hidden print:block'}`}>
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-lg font-bold text-slate-950 dark:text-slate-50">
                   {group.label}{' '}
@@ -93,8 +92,11 @@ export function ProjectArchive({ groups, others }: ProjectArchiveProps) {
               </div>
 
               <ul className="mt-5 grid gap-5 md:grid-cols-2">
-                {projects.map((project) => (
-                  <li key={project.title} className="min-w-0">
+                {group.projects.map((project, index) => (
+                  <li
+                    key={project.title}
+                    className={`min-w-0${collapsed && index >= INITIAL_BUILD_COUNT ? ' hidden print:list-item' : ''}`}
+                  >
                     <article className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-950/70">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                         <h4 className="break-words text-base font-bold text-slate-950 sm:text-lg dark:text-slate-50">
