@@ -32,7 +32,7 @@ export function Credentials({
     <>
       <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-20 bg-slate-50 py-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
-          <SectionHeading id="skills-heading" title="Skills" description="업무에서 사용한 기술입니다." />
+          <SectionHeading id="skills-heading" title="Skills" description="업무에서 사용한 기술과 개인 프로젝트·학습에서 다룬 기술입니다." />
 
           <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((group) => (

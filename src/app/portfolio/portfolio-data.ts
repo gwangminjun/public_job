@@ -87,7 +87,7 @@ export const profile: Profile = {
   name: '양민준',
   role: '백엔드 · 스마트시티/GIS 개발자',
   headline: '공공 정보시스템을 구축부터 운영까지 책임져 온 개발자입니다.',
-  employer: '대호이엔지 웹개발부서 · 주임 · 2022.06~현재',
+  employer: '대호이엔지 웹개발부서 · 대리 · 2022.06~현재',
 };
 
 export const links: PortfolioLinks = {
@@ -100,7 +100,7 @@ export const highlights: Highlight[] = [
   { value: '4년+', label: '공공 정보시스템 구축·운영' },
   { value: '22개 시군', label: '광역 CCTV 플랫폼 운영' },
   { value: '10종+', label: 'API·MQTT·DB View 데이터 연계' },
-  { value: '11개 시군', label: '전라남도 지역 프로젝트 수행' },
+  { value: '11개 시군', label: '전남·전북 지역 프로젝트 수행' },
 ];
 
 export const strengths: Strength[] = [
@@ -132,13 +132,13 @@ export const caseStudies: CaseStudyData[] = [
     role: '백엔드·DB 구조 개선 및 운영 안정화',
     technologies: ['Java', 'Spring', 'PostgreSQL', 'Oracle', 'Batch Scheduler'],
     problem:
-      '실패 건마다 로그가 한 행씩 쌓여 DB 부하가 커졌고, 시군구 코드와 현장 스키마 차이로 동기화 중단과 중복 적재가 발생했습니다.',
+      '실패한 CCTV마다 로그가 한 행씩 쌓여 VMS 하나에서 한 번에 1,800건 이상 저장됐습니다. 중복 판단 기준에 VMS 이름이 들어 있어, 이름이 바뀌면 같은 장비가 다시 등록됐습니다.',
     decision:
       '개별 장애를 반복해서 패치하기보다 로그 저장 구조, 사전 데이터 검증, 스키마 복구 흐름을 함께 개선했습니다.',
     implementation:
-      '실패 상세를 JSON 단위로 통합하고 완료 상태를 UPDATE 방식으로 전환했습니다. 필수값 검증, DB View 기반 위치 조회, 누락된 제약조건·테이블·컬럼 복구 로직도 적용했습니다.',
+      '중복 판단 기준을 바뀌지 않는 VMS 관리번호와 장비 ID로 변경했습니다. 실패 로그는 실행당 한 행의 JSON으로 통합하고, 필수값 검증과 스키마 복구 로직을 적용했습니다.',
     result:
-      '22개 시군 동기화 운영을 정상화하고 로그·DB·망연계 구간별로 장애 원인을 확인할 수 있는 기반을 만들었습니다.',
+      '1,800건 이상 쌓이던 실패 로그를 실행당 1건으로 줄이고, VMS 이름 변경에 따른 중복 등록을 막았습니다.',
   },
   {
     slug: 'geosync-kras',
@@ -147,13 +147,13 @@ export const caseStudies: CaseStudyData[] = [
     role: '동기화 시스템 설계·개발·배포',
     technologies: ['Java 17', 'Spring Boot 3', 'GeoTools', 'PostgreSQL/PostGIS'],
     problem:
-      '기존 KRAS 연계 프로그램이 SHP와 행정 데이터를 안정적으로 반영하지 못해 지속 가능한 동기화 구조가 필요했습니다.',
+      '기존 프로그램이 일부 도형을 DB에 반영하지 못했고, 대장은 실시간 조회라 연계가 끊기면 열람할 수 없었습니다.',
     decision:
-      '기존 코드를 반복 보수하는 대신 수집과 운영 반영의 책임을 분리한 별도 동기화 프로그램을 구축했습니다.',
+      '외부 수정을 기다리는 대신 신규 구축을 제안하고, 기존 프로그램과 병행 운영하며 검증한 뒤 전환했습니다.',
     implementation:
-      '수집·스테이징·운영 승격 단계와 건수 급감 방지 가드를 설계했습니다. 17개 데이터셋 계약 검증, 좌표 변환, 실행 이력, 사전 점검과 반영 이어하기도 구현했습니다.',
+      '대장은 임시 테이블에서 검증한 뒤 반영하고, 지적도는 좌표를 변환해 매일 적재합니다. 17개 데이터셋 검증, 건수 급감 방지, 반영 이어하기도 구현했습니다.',
     result:
-      'KRAS 데이터와 SHP를 일정에 따라 수집하고 검증을 거쳐 운영 DB에 반영하는 관리 흐름을 구축했습니다.',
+      '연계가 끊겨도 저장된 대장을 조회할 수 있습니다. 약 25만 필지를 원본과 대조해 다르게 적재된 필지가 없음을 확인했습니다.',
   },
   {
     slug: 'namwon-smart-city',
@@ -164,11 +164,26 @@ export const caseStudies: CaseStudyData[] = [
     problem:
       '화재감지기·CCTV·ITS·스마트횡단보도 등 서로 다른 규격과 통신 방식의 시설물을 하나의 플랫폼에 연결해야 했습니다.',
     decision:
-      '명세와 실제 수신 데이터가 다를 때 임의로 보정하지 않고 로그를 근거로 업체와 규격·좌표계·수집주기를 합의했습니다.',
+      '외부 데이터가 실제와 다를 때 임의로 보정하지 않고, 화면·건수·집계 SQL을 근거로 업체와 원인을 협의했습니다.',
     implementation:
       'REST API·MQTT·DB View 방식의 수집·검증·적재 로직과 스마트 가로등·횡단보도·주차장·예경보·화재감지기 관제 기능을 화면까지 개발했습니다.',
     result:
-      '10종 이상의 외부 연계와 5개 시설물 관제 기능을 구축해 검수를 완료했습니다.',
+      '10종 이상의 외부 연계와 5개 시설물 관제 기능의 검수를 완료했습니다. CCTV 상태 데이터는 업체의 데이터 수정을 거쳐 두 플랫폼의 수치가 일치했습니다.',
+  },
+  {
+    slug: 'yeonggwang-user-map-migration',
+    title: '영광군 사용자 지도 DB 이관',
+    period: '2026.09~2026.12',
+    role: '이관 설계·적용',
+    technologies: ['Java', 'PostgreSQL/PostGIS', 'GeoServer'],
+    problem:
+      '사용자가 만든 지도 테이블이 시스템 테이블과 한 스키마에 쌓여 백업이 불가능했습니다.',
+    decision:
+      '계정별 스키마는 사용자 수만큼 늘어나므로, 1년에 하나만 늘어나는 연도별 스키마를 선택했습니다.',
+    implementation:
+      '공유 뷰와 테이블 없는 기록을 제외해 이관 대상 4,101개를 확정했습니다. 단계별 이관, 원복 스크립트, GeoServer 저장소 자동 생성을 준비했습니다.',
+    result:
+      '4,101개 테이블의 이관을 완료하고 백업을 정상화했습니다.',
   },
 ];
 
@@ -226,7 +241,7 @@ export const archiveGroups: ArchiveGroup[] = [
       },
       {
         title: '영광군 3차원 공간정보시스템 구축·고도화',
-        period: '2025.03~진행 중',
+        period: '2025.03~2026.06 구축 · 이후 유지보수',
         technologies: ['Java', 'Spring', 'PostgreSQL/PostGIS', 'OpenLayers', 'GeoServer', 'Cesium.js'],
         points: [
           'Cesium.js 3D 지도 화면과 API 기반 데이터 수집·백엔드 통합 처리를 설계·개발했습니다.',
@@ -261,7 +276,7 @@ export const archiveGroups: ArchiveGroup[] = [
         points: [
           '외부 API 등록·호출 테스트와 사용자별 API 키 발급·접근권한 관리를 구현했습니다.',
           '계층형 API 관리 DB와 프로토콜·인증 방식별 핸들러로 기관별 이기종 API를 재사용 가능한 구조로 통합했습니다.',
-          'JSON/XML 파싱을 공통 구조로 통합하고, 대량 적재 오류를 분할 처리로 해결했으며 MySQL에서 PostgreSQL로 이관했습니다.',
+          'JSON/XML 파싱을 공통 구조로 통합하고, 대량 적재 오류를 해결했으며, MySQL에서 PostgreSQL로 이관했습니다.',
         ],
       },
       {
@@ -293,7 +308,8 @@ export const archiveGroups: ArchiveGroup[] = [
         period: '2022.06~현재',
         technologies: ['Java', 'Spring', 'PostgreSQL', 'Oracle', 'VMS', 'Tomcat'],
         points: [
-          '22개 시군 CCTV·VMS·영상중계 시스템의 정기점검과 장애 대응을 VMS·망연계·방화벽 업체와 함께 수행했습니다.',
+          '22개 시군 CCTV·VMS·영상중계 시스템의 장애 대응과 보안점검을 VMS·망연계·방화벽 업체와 함께 수행했습니다.',
+          '연계 서버 28곳이 사용하는 운영 DB를 새 서버로 이전했습니다. 기존 주소를 승계해 연계 설정 변경 없이 전환하고, 테이블 848개의 행 수와 전 서버 재접속을 확인했습니다.',
           '전 지자체 gate 재설치와 VMS 교체 지자체의 동기화 설치, CCTV 좌표·구분코드 등록을 맡았습니다.',
           '보안성 검토에 대응해 Tomcat 버전 노출 차단, 접속 IP·포트 제한, 서버별 보안 점검을 수행했습니다.',
         ],
@@ -368,12 +384,13 @@ export const projectSpans: ProjectSpan[] = [
   },
   { label: '영광 농촌개발 시설물', lane: 'gis', ranges: [{ start: '2023-06', end: '2024-06' }] },
   { label: '남원 통합플랫폼', lane: 'data', ranges: [{ start: '2024-04', end: '2026-06' }] },
-  { label: '영광 3차원 공간정보', lane: 'gis', ranges: [{ start: '2025-03', end: null }] },
+  { label: '영광 3차원 공간정보', lane: 'gis', ranges: [{ start: '2025-03', end: '2026-06' }] },
   { label: '나주 RFID 연계', lane: 'cctv', ranges: [{ start: '2025-09', end: '2026-01' }] },
   { label: '고흥 스마트군정', lane: 'data', ranges: [{ start: '2025-12', end: null }] },
   { label: '고흥 빅데이터 포털', lane: 'data', ranges: [{ start: '2026-01', end: '2026-04' }] },
   { label: '무안 Web-GIS', lane: 'cctv', ranges: [{ start: '2026-04', end: '2026-05' }] },
   { label: 'GeoSync (영광 KRAS)', lane: 'gis', ranges: [{ start: '2026-06', end: null }] },
+  { label: '영광 사용자 지도 이관', lane: 'gis', ranges: [{ start: '2026-09', end: '2026-12' }] },
   { label: '해창만 구조안전진단', lane: 'gis', ranges: [{ start: '2026-06', end: null }] },
   { label: '전남 광역 CCTV (22개 시군)', lane: 'cctv', ranges: [{ start: '2022-06', end: null }] },
   { label: '정읍 통합플랫폼', lane: 'cctv', ranges: [{ start: '2022-11', end: '2025-06' }] },
@@ -439,7 +456,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: 'Web',
-    items: ['JavaScript', 'TypeScript', 'React', 'Next.js'],
+    items: ['JavaScript'],
+  },
+  {
+    label: '개인 프로젝트·학습',
+    items: ['TypeScript', 'React', 'Next.js'],
   },
 ];
 
