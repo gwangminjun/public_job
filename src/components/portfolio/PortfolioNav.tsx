@@ -12,14 +12,15 @@ const NAV_ITEMS = [
   { href: '#career', label: 'Career' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
-] as const;
+];
 
+/** Below `sm` the links take a second row of their own, under the name and the theme toggle. */
 export function PortfolioNav() {
   return (
     <div className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
       <nav
         aria-label="포트폴리오 메뉴"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-8 lg:px-10"
+        className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 sm:px-8 md:gap-x-6 lg:px-10"
       >
         <Link
           href="/"
@@ -28,14 +29,18 @@ export function PortfolioNav() {
         >
           MINJUN.Y
         </Link>
-        <div className="flex items-center gap-x-2.5 text-xs font-medium text-slate-600 sm:gap-x-6 sm:text-sm dark:text-slate-300">
+        <div className="order-last flex w-full flex-wrap items-center justify-between text-xs font-medium text-slate-600 sm:order-none sm:ml-auto sm:w-auto sm:gap-x-4 sm:text-sm md:gap-x-6 dark:text-slate-300">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className={`whitespace-nowrap ${navLink}`}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`whitespace-nowrap ${navLink}`}
+            >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <PortfolioThemeToggle />
         </div>
+        <PortfolioThemeToggle />
       </nav>
     </div>
   );

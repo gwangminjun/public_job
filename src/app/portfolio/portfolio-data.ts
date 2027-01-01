@@ -168,7 +168,7 @@ export const caseStudies: CaseStudyData[] = [
     implementation:
       'REST API·MQTT·DB View 방식의 수집·검증·적재 로직과 스마트 가로등·횡단보도·주차장·예경보·화재감지기 관제 기능을 화면까지 개발했습니다.',
     result:
-      '10종 이상의 외부 연계와 5개 시설물 관제 기능의 검수를 완료했습니다. CCTV 상태 데이터는 업체의 데이터 수정을 거쳐 두 플랫폼의 수치가 일치했습니다.',
+      '10종 이상의 외부 연계와 5개 시설물 관제 기능의 검수를 완료했습니다. CCTV 상태 데이터는 업체가 데이터와 뷰 쿼리를 수정한 뒤 두 플랫폼의 수치가 일치했습니다.',
   },
   {
     slug: 'yeonggwang-user-map-migration',
