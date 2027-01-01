@@ -1,21 +1,23 @@
 import Link from 'next/link';
+import { LockIcon } from './LockIcon';
 import { PortfolioThemeToggle } from './PortfolioThemeToggle';
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-violet-400 dark:focus-visible:ring-offset-slate-950';
 
-const navLink = `rounded-md py-1 transition-colors hover:text-violet-600 dark:hover:text-violet-400 motion-reduce:transition-none ${focusRing}`;
+const navLink = `rounded-md py-1 transition-colors hover:text-violet-600 aria-[current=page]:font-bold aria-[current=page]:text-violet-600 dark:hover:text-violet-400 dark:aria-[current=page]:text-violet-400 motion-reduce:transition-none ${focusRing}`;
 
 const NAV_ITEMS = [
-  { href: '#featured', label: 'Cases' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#career', label: 'Career' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/portfolio#featured', label: 'Cases' },
+  { href: '/portfolio#projects', label: 'Projects' },
+  { href: '/portfolio#career', label: 'Career' },
+  { href: '/portfolio#skills', label: 'Skills' },
+  { href: '/portfolio#contact', label: 'Contact' },
+  { href: '/portfolio/weekly', label: 'Weekly', locked: true },
 ];
 
 /** Below `sm` the links take a second row of their own, under the name and the theme toggle. */
-export function PortfolioNav() {
+export function PortfolioNav({ currentPath }: { currentPath?: string }) {
   return (
     <div className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
       <nav
@@ -34,9 +36,11 @@ export function PortfolioNav() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={item.href === currentPath ? 'page' : undefined}
               className={`whitespace-nowrap ${navLink}`}
             >
               {item.label}
+              {item.locked && <LockIcon label="비밀번호 필요" className="ml-1 inline-block size-3 align-[-1px]" />}
             </Link>
           ))}
         </div>

@@ -30,6 +30,7 @@ DIARY_SECRET_A=...                            # /diary 작성자 A 비밀번호 
 DIARY_SECRET_B=...                            # /diary 작성자 B 비밀번호
 DIARY_AUTHOR_A_NAME=...                       # /diary 작성자 A 표시 이름
 DIARY_AUTHOR_B_NAME=...                       # /diary 작성자 B 표시 이름
+WEEKLY_VIEW_SECRET=...                        # /portfolio/weekly 열람 비밀번호 (x-weekly-secret 헤더 인증, 서버 전용)
 ```
 
 ## Projects
@@ -40,6 +41,7 @@ DIARY_AUTHOR_B_NAME=...                       # /diary 작성자 B 표시 이름
 - **할머니 팔순잔치 기념 사이트** → [`.claude/project-grandma.md`](project-grandma.md)
 - **여행 플래너 (TREK-inspired)** → [`.claude/project-travel.md`](project-travel.md)
 - **정보보안기사 체크리스트** (`/study`) → 단일 사용자용 D-DAY 학습 체크리스트, 진행 상태는 `study_checklist_state` 테이블(단일 row)에 저장
+- **포트폴리오 주간 공고** (`/portfolio/weekly`) → 외부 자동화가 `main`에 커밋하는 `data/weekly/<YYYY-Www>.json`(`{postings, html}`, 최근 4주)을 비밀번호 확인 후 표시. 비밀번호는 화면만 잠그며, 저장소가 공개라 JSON 자체는 GitHub에서 그대로 보인다. 비밀번호를 5번 틀리면 10분 잠금(함수 인스턴스 메모리 기준). HTML에는 외부 공고 본문이 들어 있어 `allow-same-origin` 없는 sandbox iframe으로만 띄우고 `text/html`로 응답하지 않는다
 - **우리 둘의 일기장** (`/diary`) → [`.claude/project-diary.md`](project-diary.md)
 
 ## Architecture

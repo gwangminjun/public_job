@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Read with fs at runtime, which file tracing does not reliably detect.
+  outputFileTracingIncludes: {
+    '/api/portfolio/weekly{,/**}': ['./data/weekly/*.json'],
+  },
   images: {
     remotePatterns: [
       {
